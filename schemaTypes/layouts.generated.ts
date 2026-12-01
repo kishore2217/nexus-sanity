@@ -612,6 +612,160 @@ export const pageTypes = [
     ]
   },
   {
+    "name": "page_test_home_10_35673d",
+    "title": "Test home 10",
+    "type": "document",
+    "fields": [
+      {
+        "name": "title",
+        "title": "Title",
+        "type": "string",
+        "readOnly": true
+      },
+      {
+        "name": "slug",
+        "title": "Page URL",
+        "type": "slug",
+        "readOnly": true
+      },
+      {
+        "name": "tESTSTORELAYOUT",
+        "title": "TEST STORE LAYOUT (v1)",
+        "type": "object",
+        "options": {
+          "collapsible": true,
+          "collapsed": false
+        },
+        "fields": [
+          {
+            "name": "test",
+            "title": "Test",
+            "type": "object",
+            "options": {
+              "collapsible": true,
+              "collapsed": false
+            },
+            "fields": [
+              {
+                "name": "storeName",
+                "title": "Store Name",
+                "type": "string",
+                "placeholder": "TEST STORE"
+              },
+              {
+                "name": "cartLabel",
+                "title": "Cart Label",
+                "type": "string",
+                "placeholder": "Cart"
+              },
+              {
+                "name": "backgroundColor",
+                "title": "Background Color",
+                "type": "string"
+              },
+              {
+                "name": "accentColor",
+                "title": "Button Color",
+                "type": "string"
+              },
+              {
+                "name": "heroTitle",
+                "title": "Hero Title",
+                "type": "string",
+                "placeholder": "Season Sale — Up to 40% Off"
+              },
+              {
+                "name": "heroSubtitle",
+                "title": "Hero Subtitle",
+                "type": "text",
+                "placeholder": "Short promo line"
+              },
+              {
+                "name": "heroCtaLabel",
+                "title": "Hero Button Label",
+                "type": "string",
+                "placeholder": "Shop Featured Items"
+              },
+              {
+                "name": "productsHeading",
+                "title": "Products Heading",
+                "type": "string",
+                "placeholder": "Featured Products"
+              },
+              {
+                "name": "addToCartLabel",
+                "title": "Add to Cart Label",
+                "type": "string",
+                "placeholder": "Add to Cart"
+              },
+              {
+                "name": "products",
+                "title": "Products",
+                "type": "array",
+                "of": [
+                  {
+                    "type": "object",
+                    "name": "item",
+                    "fields": [
+                      {
+                        "name": "name",
+                        "title": "Name",
+                        "type": "string"
+                      },
+                      {
+                        "name": "price",
+                        "title": "Price",
+                        "type": "string"
+                      },
+                      {
+                        "name": "imageUrl",
+                        "title": "Image",
+                        "type": "image",
+                        "options": {
+                          "hotspot": true
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "newsletterTitle",
+                "title": "Newsletter Title",
+                "type": "string",
+                "placeholder": "Get 10% Off Your First Order"
+              },
+              {
+                "name": "newsletterText",
+                "title": "Newsletter Text",
+                "type": "text",
+                "placeholder": "Subscribe to receive..."
+              },
+              {
+                "name": "newsletterPlaceholder",
+                "title": "Email Placeholder",
+                "type": "string",
+                "placeholder": "Enter your email"
+              },
+              {
+                "name": "newsletterButtonLabel",
+                "title": "Subscribe Button Label",
+                "type": "string",
+                "placeholder": "Subscribe"
+              },
+              {
+                "name": "couponCode",
+                "title": "Coupon Code",
+                "type": "string",
+                "placeholder": "TEST10"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
     "name": "page_test_home_3_b127d5",
     "title": "Test home 3",
     "type": "document",
@@ -1234,6 +1388,7 @@ export const pageSubtitles: Record<string, string> = {
   "page_home_69e55a": "TEST STORE LAYOUT (v1) · Test",
   "page_test_home_929cdf": "TEST STORE LAYOUT (v1) · Test",
   "page_test_home_1_2836f4": "TEST STORE LAYOUT (v1) · Test",
+  "page_test_home_10_35673d": "TEST STORE LAYOUT (v1) · Test",
   "page_test_home_3_b127d5": "TEST STORE LAYOUT (v1) · Test",
   "page_test_home_4_bd4fc6": "TEST STORE LAYOUT (v1) · Test",
   "page_test_home_6_c8a5e8": "TEST STORE LAYOUT (v1) · Test",
@@ -1246,6 +1401,7 @@ export const docTypes: Record<string, string> = {
   "nexusPage-69e55a91-6971-412d-8126-2a53ab5bf8e2": "page_home_69e55a",
   "nexusPage-929cdf7f-ff95-4ad8-a66f-439eb4b870a0": "page_test_home_929cdf",
   "nexusPage-2836f427-f0a5-4298-aec7-b56d54130f97": "page_test_home_1_2836f4",
+  "nexusPage-35673d92-519d-491b-996b-dac45d895d69": "page_test_home_10_35673d",
   "nexusPage-b127d549-f138-4b80-8dad-24ff883de453": "page_test_home_3_b127d5",
   "nexusPage-bd4fc67a-266c-489f-8bba-48bc0ac2d56e": "page_test_home_4_bd4fc6",
   "nexusPage-c8a5e815-fe7b-4dfb-8aad-d8c41fc31225": "page_test_home_6_c8a5e8",
