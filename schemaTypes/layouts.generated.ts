@@ -21,11 +21,28 @@ export const layoutTypes = [
         "hidden": true
       },
       {
-        "name": "nexusLayoutId",
-        "title": "Nexus layout id",
-        "type": "string",
+        "name": "metaData",
+        "title": "Nexus metadata",
+        "type": "object",
         "readOnly": true,
-        "hidden": true
+        "options": {
+          "collapsible": true,
+          "collapsed": true
+        },
+        "fields": [
+          {
+            "name": "layoutId",
+            "title": "Layout id",
+            "type": "string",
+            "readOnly": true
+          },
+          {
+            "name": "layoutVersionId",
+            "title": "Layout version id",
+            "type": "string",
+            "readOnly": true
+          }
+        ]
       },
       {
         "name": "test",
@@ -172,11 +189,28 @@ export const layoutTypes = [
         "hidden": true
       },
       {
-        "name": "nexusLayoutId",
-        "title": "Nexus layout id",
-        "type": "string",
+        "name": "metaData",
+        "title": "Nexus metadata",
+        "type": "object",
         "readOnly": true,
-        "hidden": true
+        "options": {
+          "collapsible": true,
+          "collapsed": true
+        },
+        "fields": [
+          {
+            "name": "layoutId",
+            "title": "Layout id",
+            "type": "string",
+            "readOnly": true
+          },
+          {
+            "name": "layoutVersionId",
+            "title": "Layout version id",
+            "type": "string",
+            "readOnly": true
+          }
+        ]
       },
       {
         "name": "testWidget",
@@ -325,11 +359,40 @@ export const pageTypes = [
         "readOnly": true
       },
       {
-        "name": "nexusLayoutId",
-        "title": "Nexus layout id",
-        "type": "string",
+        "name": "metaData",
+        "title": "Nexus metadata",
+        "type": "object",
         "readOnly": true,
-        "hidden": true
+        "options": {
+          "collapsible": true,
+          "collapsed": true
+        },
+        "fields": [
+          {
+            "name": "layoutId",
+            "title": "Layout id",
+            "type": "string",
+            "readOnly": true
+          },
+          {
+            "name": "layoutVersionId",
+            "title": "Layout version id",
+            "type": "string",
+            "readOnly": true
+          },
+          {
+            "name": "streakPageId",
+            "title": "Streak page id",
+            "type": "string",
+            "readOnly": true
+          },
+          {
+            "name": "renderId",
+            "title": "Render id",
+            "type": "string",
+            "readOnly": true
+          }
+        ]
       },
       {
         "name": "tESTSTORELAYOUT",
@@ -486,11 +549,40 @@ export const pageTypes = [
         "readOnly": true
       },
       {
-        "name": "nexusLayoutId",
-        "title": "Nexus layout id",
-        "type": "string",
+        "name": "metaData",
+        "title": "Nexus metadata",
+        "type": "object",
         "readOnly": true,
-        "hidden": true
+        "options": {
+          "collapsible": true,
+          "collapsed": true
+        },
+        "fields": [
+          {
+            "name": "layoutId",
+            "title": "Layout id",
+            "type": "string",
+            "readOnly": true
+          },
+          {
+            "name": "layoutVersionId",
+            "title": "Layout version id",
+            "type": "string",
+            "readOnly": true
+          },
+          {
+            "name": "streakPageId",
+            "title": "Streak page id",
+            "type": "string",
+            "readOnly": true
+          },
+          {
+            "name": "renderId",
+            "title": "Render id",
+            "type": "string",
+            "readOnly": true
+          }
+        ]
       },
       {
         "name": "testLayout",
@@ -647,11 +739,40 @@ export const pageTypes = [
         "readOnly": true
       },
       {
-        "name": "nexusLayoutId",
-        "title": "Nexus layout id",
-        "type": "string",
+        "name": "metaData",
+        "title": "Nexus metadata",
+        "type": "object",
         "readOnly": true,
-        "hidden": true
+        "options": {
+          "collapsible": true,
+          "collapsed": true
+        },
+        "fields": [
+          {
+            "name": "layoutId",
+            "title": "Layout id",
+            "type": "string",
+            "readOnly": true
+          },
+          {
+            "name": "layoutVersionId",
+            "title": "Layout version id",
+            "type": "string",
+            "readOnly": true
+          },
+          {
+            "name": "streakPageId",
+            "title": "Streak page id",
+            "type": "string",
+            "readOnly": true
+          },
+          {
+            "name": "renderId",
+            "title": "Render id",
+            "type": "string",
+            "readOnly": true
+          }
+        ]
       },
       {
         "name": "tESTSTORELAYOUT",
@@ -808,11 +929,40 @@ export const pageTypes = [
         "readOnly": true
       },
       {
-        "name": "nexusLayoutId",
-        "title": "Nexus layout id",
-        "type": "string",
+        "name": "metaData",
+        "title": "Nexus metadata",
+        "type": "object",
         "readOnly": true,
-        "hidden": true
+        "options": {
+          "collapsible": true,
+          "collapsed": true
+        },
+        "fields": [
+          {
+            "name": "layoutId",
+            "title": "Layout id",
+            "type": "string",
+            "readOnly": true
+          },
+          {
+            "name": "layoutVersionId",
+            "title": "Layout version id",
+            "type": "string",
+            "readOnly": true
+          },
+          {
+            "name": "streakPageId",
+            "title": "Streak page id",
+            "type": "string",
+            "readOnly": true
+          },
+          {
+            "name": "renderId",
+            "title": "Render id",
+            "type": "string",
+            "readOnly": true
+          }
+        ]
       },
       {
         "name": "tESTSTORELAYOUT",
@@ -969,11 +1119,40 @@ export const pageTypes = [
         "readOnly": true
       },
       {
-        "name": "nexusLayoutId",
-        "title": "Nexus layout id",
-        "type": "string",
+        "name": "metaData",
+        "title": "Nexus metadata",
+        "type": "object",
         "readOnly": true,
-        "hidden": true
+        "options": {
+          "collapsible": true,
+          "collapsed": true
+        },
+        "fields": [
+          {
+            "name": "layoutId",
+            "title": "Layout id",
+            "type": "string",
+            "readOnly": true
+          },
+          {
+            "name": "layoutVersionId",
+            "title": "Layout version id",
+            "type": "string",
+            "readOnly": true
+          },
+          {
+            "name": "streakPageId",
+            "title": "Streak page id",
+            "type": "string",
+            "readOnly": true
+          },
+          {
+            "name": "renderId",
+            "title": "Render id",
+            "type": "string",
+            "readOnly": true
+          }
+        ]
       },
       {
         "name": "tESTSTORELAYOUT",
@@ -1130,11 +1309,40 @@ export const pageTypes = [
         "readOnly": true
       },
       {
-        "name": "nexusLayoutId",
-        "title": "Nexus layout id",
-        "type": "string",
+        "name": "metaData",
+        "title": "Nexus metadata",
+        "type": "object",
         "readOnly": true,
-        "hidden": true
+        "options": {
+          "collapsible": true,
+          "collapsed": true
+        },
+        "fields": [
+          {
+            "name": "layoutId",
+            "title": "Layout id",
+            "type": "string",
+            "readOnly": true
+          },
+          {
+            "name": "layoutVersionId",
+            "title": "Layout version id",
+            "type": "string",
+            "readOnly": true
+          },
+          {
+            "name": "streakPageId",
+            "title": "Streak page id",
+            "type": "string",
+            "readOnly": true
+          },
+          {
+            "name": "renderId",
+            "title": "Render id",
+            "type": "string",
+            "readOnly": true
+          }
+        ]
       },
       {
         "name": "tESTSTORELAYOUT",
@@ -1291,11 +1499,40 @@ export const pageTypes = [
         "readOnly": true
       },
       {
-        "name": "nexusLayoutId",
-        "title": "Nexus layout id",
-        "type": "string",
+        "name": "metaData",
+        "title": "Nexus metadata",
+        "type": "object",
         "readOnly": true,
-        "hidden": true
+        "options": {
+          "collapsible": true,
+          "collapsed": true
+        },
+        "fields": [
+          {
+            "name": "layoutId",
+            "title": "Layout id",
+            "type": "string",
+            "readOnly": true
+          },
+          {
+            "name": "layoutVersionId",
+            "title": "Layout version id",
+            "type": "string",
+            "readOnly": true
+          },
+          {
+            "name": "streakPageId",
+            "title": "Streak page id",
+            "type": "string",
+            "readOnly": true
+          },
+          {
+            "name": "renderId",
+            "title": "Render id",
+            "type": "string",
+            "readOnly": true
+          }
+        ]
       },
       {
         "name": "tESTSTORELAYOUT",
@@ -1452,11 +1689,40 @@ export const pageTypes = [
         "readOnly": true
       },
       {
-        "name": "nexusLayoutId",
-        "title": "Nexus layout id",
-        "type": "string",
+        "name": "metaData",
+        "title": "Nexus metadata",
+        "type": "object",
         "readOnly": true,
-        "hidden": true
+        "options": {
+          "collapsible": true,
+          "collapsed": true
+        },
+        "fields": [
+          {
+            "name": "layoutId",
+            "title": "Layout id",
+            "type": "string",
+            "readOnly": true
+          },
+          {
+            "name": "layoutVersionId",
+            "title": "Layout version id",
+            "type": "string",
+            "readOnly": true
+          },
+          {
+            "name": "streakPageId",
+            "title": "Streak page id",
+            "type": "string",
+            "readOnly": true
+          },
+          {
+            "name": "renderId",
+            "title": "Render id",
+            "type": "string",
+            "readOnly": true
+          }
+        ]
       },
       {
         "name": "testLayout",
@@ -1613,11 +1879,40 @@ export const pageTypes = [
         "readOnly": true
       },
       {
-        "name": "nexusLayoutId",
-        "title": "Nexus layout id",
-        "type": "string",
+        "name": "metaData",
+        "title": "Nexus metadata",
+        "type": "object",
         "readOnly": true,
-        "hidden": true
+        "options": {
+          "collapsible": true,
+          "collapsed": true
+        },
+        "fields": [
+          {
+            "name": "layoutId",
+            "title": "Layout id",
+            "type": "string",
+            "readOnly": true
+          },
+          {
+            "name": "layoutVersionId",
+            "title": "Layout version id",
+            "type": "string",
+            "readOnly": true
+          },
+          {
+            "name": "streakPageId",
+            "title": "Streak page id",
+            "type": "string",
+            "readOnly": true
+          },
+          {
+            "name": "renderId",
+            "title": "Render id",
+            "type": "string",
+            "readOnly": true
+          }
+        ]
       },
       {
         "name": "tESTSTORELAYOUT",
@@ -1774,11 +2069,40 @@ export const pageTypes = [
         "readOnly": true
       },
       {
-        "name": "nexusLayoutId",
-        "title": "Nexus layout id",
-        "type": "string",
+        "name": "metaData",
+        "title": "Nexus metadata",
+        "type": "object",
         "readOnly": true,
-        "hidden": true
+        "options": {
+          "collapsible": true,
+          "collapsed": true
+        },
+        "fields": [
+          {
+            "name": "layoutId",
+            "title": "Layout id",
+            "type": "string",
+            "readOnly": true
+          },
+          {
+            "name": "layoutVersionId",
+            "title": "Layout version id",
+            "type": "string",
+            "readOnly": true
+          },
+          {
+            "name": "streakPageId",
+            "title": "Streak page id",
+            "type": "string",
+            "readOnly": true
+          },
+          {
+            "name": "renderId",
+            "title": "Render id",
+            "type": "string",
+            "readOnly": true
+          }
+        ]
       },
       {
         "name": "tESTSTORELAYOUT",
@@ -1935,11 +2259,40 @@ export const pageTypes = [
         "readOnly": true
       },
       {
-        "name": "nexusLayoutId",
-        "title": "Nexus layout id",
-        "type": "string",
+        "name": "metaData",
+        "title": "Nexus metadata",
+        "type": "object",
         "readOnly": true,
-        "hidden": true
+        "options": {
+          "collapsible": true,
+          "collapsed": true
+        },
+        "fields": [
+          {
+            "name": "layoutId",
+            "title": "Layout id",
+            "type": "string",
+            "readOnly": true
+          },
+          {
+            "name": "layoutVersionId",
+            "title": "Layout version id",
+            "type": "string",
+            "readOnly": true
+          },
+          {
+            "name": "streakPageId",
+            "title": "Streak page id",
+            "type": "string",
+            "readOnly": true
+          },
+          {
+            "name": "renderId",
+            "title": "Render id",
+            "type": "string",
+            "readOnly": true
+          }
+        ]
       },
       {
         "name": "testLayout",
@@ -2110,4 +2463,10 @@ export const docTypes: Record<string, string> = {
   "nexusPage-c8a5e815-fe7b-4dfb-8aad-d8c41fc31225": "page_test_home_6_c8a5e8",
   "nexusPage-7baadaef-bb87-45c0-ae02-82907aa5c65f": "page_test_page_5_7baada",
   "nexusPage-31bea873-1fe2-404c-a926-ad4d15dc8df5": "page_test_plp_31bea8"
+}
+
+/** Layout type → its Nexus layout id, stored with each layout a studio page uses. */
+export const layoutIds: Record<string, string> = {
+  "layout_test_store_layout_947586": "947586d6-2713-42a3-945b-871e9884a481",
+  "layout_test_layout_63017f": "63017f07-7312-49d7-a09e-d2cd089795c2"
 }

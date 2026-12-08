@@ -1,7 +1,7 @@
 import { DocumentIcon } from "@sanity/icons/Document";
 import { defineArrayMember, defineField, defineType, type SchemaTypeDefinition } from "sanity";
-import { LayoutPickerInput, MAX_LAYOUTS } from "../components/LayoutPicker";
-import { layoutTypes } from "./layouts.generated";
+import { LayoutPickerInput, MAX_LAYOUTS, NEXUS_LAYOUT_ID_FIELD } from "../components/LayoutPicker";
+import { layoutIds, layoutTypes } from "./layouts.generated";
 import { createdLabel, subtitle } from "./preview";
 
 /**
@@ -19,24 +19,41 @@ const toLayoutContentName = (layoutType: string) => `${layoutType}_content`;
 const PREVIEW_LAYOUTS = 3;
 
 /** Fields every generated layout document has; on a page they're the page's own. */
-const LAYOUT_DOC_FIELDS = new Set(["title", "slug", "nexusLayoutId"]);
+const LAYOUT_DOC_FIELDS = new Set(["title", "slug", NEXUS_LAYOUT_ID_FIELD]);
 
 type GeneratedType = { name: string; title?: string; fields?: { name: string }[] };
 
 /**
  * One object type per Nexus layout, with the layout's widgets as its fields: the choices for a
  * page's layout. A layout without widgets has nothing to fill in, so it isn't offered.
+ *
+ * Each also stores its Nexus layout id (`nexusLayoutId`, hidden), so the frontend knows which
+ * Nexus layout renders it. The id is in `options.nexusLayoutId` for LayoutPickerInput to set.
  */
 const layoutContentTypes = (layoutTypes as unknown as GeneratedType[])
   .map((layout) => ({
     name: toLayoutContentName(layout.name),
     title: layout.title ?? layout.name,
     type: "object",
-    fields: (layout.fields ?? []).filter((field) => !LAYOUT_DOC_FIELDS.has(field.name)),
+    options: { nexusLayoutId: layoutIds[layout.name] },
+    widgets: (layout.fields ?? []).filter((field) => !LAYOUT_DOC_FIELDS.has(field.name)),
     // The attached layout shows by name in the page's Layout field.
     preview: { prepare: () => ({ title: layout.title ?? layout.name, subtitle: "Layout" }) },
   }))
-  .filter((type) => type.fields.length > 0);
+  .filter((type) => type.widgets.length > 0)
+  .map(({ widgets, ...type }) => ({
+    ...type,
+    fields: [
+      {
+        name: NEXUS_LAYOUT_ID_FIELD,
+        title: "Nexus layout id",
+        type: "string",
+        readOnly: true,
+        hidden: true,
+      },
+      ...widgets,
+    ],
+  }));
 
 const layoutTitles: Record<string, string> = Object.fromEntries(
   layoutContentTypes.map((type) => [type.name, type.title]),

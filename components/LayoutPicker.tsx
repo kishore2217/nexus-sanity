@@ -2,6 +2,8 @@ import { AddIcon } from "@sanity/icons/Add";
 import { ArrowDownIcon } from "@sanity/icons/ArrowDown";
 import { ArrowUpIcon } from "@sanity/icons/ArrowUp";
 import { CheckmarkIcon } from "@sanity/icons/Checkmark";
+import { ChevronDownIcon } from "@sanity/icons/ChevronDown";
+import { ChevronRightIcon } from "@sanity/icons/ChevronRight";
 import { CloseIcon } from "@sanity/icons/Close";
 import { CopyIcon } from "@sanity/icons/Copy";
 import { EllipsisVerticalIcon } from "@sanity/icons/EllipsisVertical";
@@ -11,16 +13,7 @@ import { SyncIcon } from "@sanity/icons/Sync";
 import { ThLargeIcon } from "@sanity/icons/ThLarge";
 import { TrashIcon } from "@sanity/icons/Trash";
 import { WarningOutlineIcon } from "@sanity/icons/WarningOutline";
-import {
-  Badge,
-  Box,
-  Button,
-  Card,
-  Checkbox,
-  Flex,
-  Stack,
-  Text,
-} from "@sanity/ui";
+import { Box, Button, Card, Checkbox, Flex, Stack, Text } from "@sanity/ui";
 import { Autocomplete } from "@sanity/ui/autocomplete";
 import { Menu, MenuButton, MenuDivider, MenuItem } from "@sanity/ui/menu";
 import { type ComponentType, type ReactNode, useEffect, useId, useMemo, useState } from "react";
@@ -41,6 +34,27 @@ const CONTENT_SUFFIX = "_content";
 /** Most layouts one page holds; the schema's validation uses the same limit. */
 export const MAX_LAYOUTS = 20;
 
+/** Field on each layout of a page holding its Nexus layout id (see schemaTypes/studioPage). */
+export const NEXUS_LAYOUT_ID_FIELD = "nexusLayoutId";
+
+/** A layout type's Nexus layout id, from its schema options. */
+const nexusLayoutIdOf = (type?: ObjectSchemaType): string | undefined =>
+  (type?.options as { nexusLayoutId?: string } | undefined)?.nexusLayoutId;
+
+/** A layout type's widget fields: all but its Nexus layout id. */
+const widgetCount = (type: ObjectSchemaType) =>
+  type.fields.filter((field) => field.name !== NEXUS_LAYOUT_ID_FIELD).length;
+
+/** A new layout item's fields: its type and Nexus layout id, then any content. */
+const layoutItem = (type: ObjectSchemaType, content: Record<string, unknown> = {}) => {
+  const nexusLayoutId = nexusLayoutIdOf(type);
+  return {
+    _type: type.name,
+    ...content,
+    ...(nexusLayoutId ? { [NEXUS_LAYOUT_ID_FIELD]: nexusLayoutId } : {}),
+  };
+};
+
 type LayoutItem = { _type: string; _key: string; [field: string]: unknown };
 
 /** A 12-character key, unique within the page's layouts. */
@@ -60,7 +74,15 @@ function newKey(taken: Set<string>): string {
  */
 export function LayoutPickerInput(props: ArrayOfObjectsInputProps) {
   const { value, onChange, schemaType, readOnly, members, onItemExpand } = props;
-  const choices = schemaType.of as ObjectSchemaType[];
+  // Layouts in the schema, narrowed to those that still have a document under Layouts: deleting a
+  // layout there removes it from the choices right away, before the next build drops its type.
+  const schemaChoices = schemaType.of as ObjectSchemaType[];
+  const existing = useExistingLayoutTypes(schemaChoices);
+  const loading = existing === null;
+  const choices = useMemo(
+    () => (existing ? schemaChoices.filter((type) => existing.has(layoutTypeOf(type.name))) : []),
+    [existing, schemaChoices],
+  );
   const items = (value ?? []) as LayoutItem[];
   const keys = items.map((item) => item._key);
 
@@ -68,6 +90,21 @@ export function LayoutPickerInput(props: ArrayOfObjectsInputProps) {
   const [replacingKey, setReplacingKey] = useState<string | null>(null);
   const [removingKey, setRemovingKey] = useState<string | null>(null);
   const menuId = useId();
+  // Layouts the editor collapsed; all are open by default, like a Nexus page's layouts.
+  const [closedKeys, setClosedKeys] = useState<Set<string>>(() => new Set());
+  const toggle = (key: string) =>
+    setClosedKeys((prev) => {
+      const next = new Set(prev);
+      if (!next.delete(key)) next.add(key);
+      return next;
+    });
+  const openKey = (key: string) =>
+    setClosedKeys((prev) => {
+      if (!prev.has(key)) return prev;
+      const next = new Set(prev);
+      next.delete(key);
+      return next;
+    });
 
   // Widgets render inline below each layout, which needs its item expanded: a collapsed item has
   // no fields to show.
@@ -78,6 +115,25 @@ export function LayoutPickerInput(props: ArrayOfObjectsInputProps) {
   useEffect(() => {
     if (collapsedKeys) collapsedKeys.split(",").forEach((key) => onItemExpand(key));
   }, [collapsedKeys, onItemExpand]);
+
+  // Layouts saved before pages stored each layout's Nexus layout id get it filled in once.
+  const missingIds = readOnly
+    ? []
+    : items.flatMap((item) => {
+        const id = nexusLayoutIdOf(schemaChoices.find((type) => type.name === item._type));
+        return id && item[NEXUS_LAYOUT_ID_FIELD] !== id ? [[item._key, id] as const] : [];
+      });
+  const missingIdsKey = missingIds.map(([key, id]) => `${key}:${id}`).join(",");
+  useEffect(() => {
+    if (!missingIdsKey) return;
+    onChange(
+      missingIdsKey.split(",").map((entry) => {
+        const [key, id] = entry.split(":");
+        return set(id, [{ _key: key }, NEXUS_LAYOUT_ID_FIELD]);
+      }),
+    );
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- runs once per missing id set
+  }, [missingIdsKey]);
 
   const add = (item: Omit<LayoutItem, "_key">) => {
     const next = { ...item, _key: newKey(new Set(keys)) };
@@ -107,7 +163,7 @@ export function LayoutPickerInput(props: ArrayOfObjectsInputProps) {
     ]);
   };
 
-  if (choices.length === 0 && items.length === 0) {
+  if (!loading && choices.length === 0 && items.length === 0) {
     return (
       <Notice tone="caution" icon={WarningOutlineIcon}>
         No layouts with widgets yet. Create one in Nexus first.
@@ -126,144 +182,173 @@ export function LayoutPickerInput(props: ArrayOfObjectsInputProps) {
         const title = broken
           ? "Unknown layout"
           : (member.item.schemaType.title ?? member.item.schemaType.name);
-        const widgets = broken ? 0 : (member.item.schemaType as ObjectSchemaType).fields.length;
+
+        const open = !closedKeys.has(key);
 
         return (
-          <Card key={key} radius={3} border tone={broken ? "critical" : "default"} overflow="hidden">
-            <Card paddingX={3} paddingY={2} borderBottom tone={broken ? "critical" : "transparent"}>
-              <Flex align="center" gap={3}>
-                <Badge tone={broken ? "critical" : "primary"} fontSize={1} padding={2}>
-                  {index + 1}
-                </Badge>
-                <IconTile icon={broken ? ErrorOutlineIcon : ThLargeIcon} tone={broken ? "critical" : "primary"} />
-                <Stack gap={2} flex={1} style={{ minWidth: 0 }}>
-                  <Text size={1} weight="semibold" textOverflow="ellipsis">
-                    {title}
-                  </Text>
-                  <Text size={0} muted>
-                    {broken
-                      ? "Removed from Nexus"
-                      : `${widgets} widget${widgets === 1 ? "" : "s"}${count > 1 ? ` · ${index + 1} of ${count}` : ""}`}
-                  </Text>
-                </Stack>
-                {!readOnly && (
-                  <MenuButton
-                    id={`${menuId}-${key}`}
-                    button={
-                      <Button
-                        icon={EllipsisVerticalIcon}
-                        mode="bleed"
-                        padding={2}
-                        title="Layout actions"
-                        aria-label={`Actions for ${title}`}
+          <Stack key={key} gap={3}>
+            {/* Like a Nexus page's layout field: "▾ Layout title", its widgets indented below. */}
+            <Flex align="center" gap={1}>
+              <Button
+                mode="bleed"
+                padding={1}
+                icon={open ? ChevronDownIcon : ChevronRightIcon}
+                aria-expanded={open}
+                aria-label={`${open ? "Collapse" : "Expand"} ${title}`}
+                onClick={() => toggle(key)}
+              />
+              <Box flex={1} style={{ minWidth: 0 }}>
+                <Text
+                  size={1}
+                  weight="medium"
+                  textOverflow="ellipsis"
+                  muted={broken}
+                  style={{ cursor: "pointer" }}
+                  onClick={() => toggle(key)}
+                >
+                  {broken && <ErrorOutlineIcon style={{ marginRight: 4 }} />}
+                  {title}
+                  {!broken &&
+                    existing &&
+                    !existing.has(layoutTypeOf(member.item.schemaType.name)) && (
+                      <span style={{ fontWeight: 400, opacity: 0.6 }}> · deleted from Layouts</span>
+                    )}
+                </Text>
+              </Box>
+              {!readOnly && (
+                <MenuButton
+                  id={`${menuId}-${key}`}
+                  button={
+                    <Button
+                      icon={EllipsisVerticalIcon}
+                      mode="bleed"
+                      padding={2}
+                      fontSize={1}
+                      title="Layout actions"
+                      aria-label={`Actions for ${title}`}
+                    />
+                  }
+                  menu={
+                    <Menu>
+                      <MenuItem
+                        icon={ArrowUpIcon}
+                        text="Move up"
+                        disabled={index === 0}
+                        onClick={() => move(index, -1)}
                       />
-                    }
-                    menu={
-                      <Menu>
+                      <MenuItem
+                        icon={ArrowDownIcon}
+                        text="Move down"
+                        disabled={index === count - 1}
+                        onClick={() => move(index, 1)}
+                      />
+                      {!broken && choices.length > 0 && (
                         <MenuItem
-                          icon={ArrowUpIcon}
-                          text="Move up"
-                          disabled={index === 0}
-                          onClick={() => move(index, -1)}
-                        />
-                        <MenuItem
-                          icon={ArrowDownIcon}
-                          text="Move down"
-                          disabled={index === count - 1}
-                          onClick={() => move(index, 1)}
-                        />
-                        {!broken && choices.length > 0 && (
-                          <MenuItem
-                            icon={SyncIcon}
-                            text="Replace with another layout…"
-                            onClick={() => {
-                              setRemovingKey(null);
-                              setReplacingKey(key);
-                            }}
-                          />
-                        )}
-                        <MenuDivider />
-                        <MenuItem
-                          icon={TrashIcon}
-                          text="Remove layout…"
-                          tone="critical"
+                          icon={SyncIcon}
+                          text="Replace with another layout…"
                           onClick={() => {
-                            setReplacingKey(null);
-                            setRemovingKey(key);
+                            setRemovingKey(null);
+                            setReplacingKey(key);
+                            openKey(key);
                           }}
                         />
-                      </Menu>
-                    }
-                    popover={{ portal: true, placement: "bottom-end" }}
-                  />
-                )}
-              </Flex>
-            </Card>
-
-            <Stack gap={4} padding={3}>
-              {removingKey === key && (
-                <Card padding={3} radius={2} tone="critical" border>
-                  <Stack gap={3}>
-                    <Flex gap={2} align="flex-start">
-                      <Text size={1}>
-                        <TrashIcon />
-                      </Text>
-                      <Text size={1}>
-                        Remove <strong>{title}</strong> and everything filled in for it on this
-                        page?
-                      </Text>
-                    </Flex>
-                    <Flex gap={2} justify="flex-end">
-                      <Button
-                        icon={CloseIcon}
-                        text="Cancel"
-                        mode="ghost"
-                        fontSize={1}
-                        padding={2}
-                        onClick={() => setRemovingKey(null)}
-                      />
-                      <Button
+                      )}
+                      <MenuDivider />
+                      <MenuItem
                         icon={TrashIcon}
-                        text="Remove"
+                        text="Remove layout…"
                         tone="critical"
-                        fontSize={1}
-                        padding={2}
-                        onClick={() => remove(key)}
+                        onClick={() => {
+                          setReplacingKey(null);
+                          setRemovingKey(key);
+                          openKey(key);
+                        }}
                       />
-                    </Flex>
-                  </Stack>
-                </Card>
-              )}
-
-              {replacingKey === key && (
-                <LayoutChooser
-                  mode="replace"
-                  choices={choices}
-                  initialType={items.find((item) => item._key === key)?._type}
-                  warning={`Replacing discards what's filled in for ${title} on this page.`}
-                  onPick={(item) => replace(key, item)}
-                  onCancel={() => setReplacingKey(null)}
+                    </Menu>
+                  }
+                  popover={{ portal: true, placement: "bottom-end" }}
                 />
               )}
+            </Flex>
 
-              {broken ? (
-                <Notice tone="critical" icon={ErrorOutlineIcon}>
-                  This layout no longer exists in this studio (it may have been deleted or renamed
-                  in Nexus), so its content can&apos;t be edited. Remove it, then add another
-                  layout.
-                </Notice>
-              ) : (
-                <FormInput {...props} relativePath={[{ _key: key }]} />
-              )}
-            </Stack>
-          </Card>
+            {open && (
+              <Stack
+                gap={4}
+                paddingLeft={3}
+                marginLeft={2}
+                style={{ borderLeft: "1px solid var(--card-border-color)" }}
+              >
+                {removingKey === key && (
+                  <Card padding={3} radius={2} tone="critical" border>
+                    <Stack gap={3}>
+                      <Flex gap={2} align="flex-start">
+                        <Text size={1}>
+                          <TrashIcon />
+                        </Text>
+                        <Text size={1}>
+                          Remove <strong>{title}</strong> and everything filled in for it on this
+                          page?
+                        </Text>
+                      </Flex>
+                      <Flex gap={2} justify="flex-end">
+                        <Button
+                          icon={CloseIcon}
+                          text="Cancel"
+                          mode="ghost"
+                          fontSize={1}
+                          padding={2}
+                          onClick={() => setRemovingKey(null)}
+                        />
+                        <Button
+                          icon={TrashIcon}
+                          text="Remove"
+                          tone="critical"
+                          fontSize={1}
+                          padding={2}
+                          onClick={() => remove(key)}
+                        />
+                      </Flex>
+                    </Stack>
+                  </Card>
+                )}
+
+                {replacingKey === key && (
+                  <LayoutChooser
+                    mode="replace"
+                    choices={choices}
+                    loading={loading}
+                    initialType={items.find((item) => item._key === key)?._type}
+                    warning={`Replacing discards what's filled in for ${title} on this page.`}
+                    onPick={(item) => replace(key, item)}
+                    onCancel={() => setReplacingKey(null)}
+                  />
+                )}
+
+                {broken ? (
+                  <Notice tone="critical" icon={ErrorOutlineIcon}>
+                    This layout no longer exists in this studio (it may have been deleted or renamed
+                    in Nexus), so its content can&apos;t be edited. Remove it, then add another
+                    layout.
+                  </Notice>
+                ) : (
+                  <FormInput {...props} relativePath={[{ _key: key }]} />
+                )}
+              </Stack>
+            )}
+          </Stack>
         );
       })}
 
       {items.length === 0 && !readOnly ? (
-        <LayoutChooser mode="attach" choices={choices} onPick={add} />
+        <LayoutChooser mode="attach" choices={choices} loading={loading} onPick={add} />
       ) : adding ? (
-        <LayoutChooser mode="add" choices={choices} onPick={add} onCancel={() => setAdding(false)} />
+        <LayoutChooser
+          mode="add"
+          choices={choices}
+          loading={loading}
+          onPick={add}
+          onCancel={() => setAdding(false)}
+        />
       ) : (
         canAdd && (
           <Button
@@ -287,7 +372,13 @@ export function LayoutPickerInput(props: ArrayOfObjectsInputProps) {
 }
 
 /** A small tinted square holding an icon. */
-function IconTile({ icon: Icon, tone }: { icon: ComponentType; tone: "primary" | "critical" | "default" }) {
+function IconTile({
+  icon: Icon,
+  tone,
+}: {
+  icon: ComponentType;
+  tone: "primary" | "critical" | "default";
+}) {
   return (
     <Card tone={tone} radius={2} padding={2} style={{ display: "flex", flexShrink: 0 }}>
       <Text size={2}>
@@ -330,7 +421,7 @@ async function fetchLayoutContent(
   client: ReturnType<typeof useClient>,
   contentType: ObjectSchemaType,
 ): Promise<Record<string, unknown>> {
-  const layoutType = contentType.name.slice(0, -CONTENT_SUFFIX.length);
+  const layoutType = layoutTypeOf(contentType.name);
   const doc = await client.fetch<Record<string, unknown> | null>(
     `coalesce(
       *[_type == $type && !(_id in path("drafts.**"))] | order(_updatedAt desc)[0],
@@ -339,8 +430,62 @@ async function fetchLayoutContent(
     { type: layoutType },
   );
   if (!doc) return {};
-  const widgetNames = new Set(contentType.fields.map((field) => field.name));
+  const widgetNames = new Set(
+    contentType.fields.map((field) => field.name).filter((name) => name !== NEXUS_LAYOUT_ID_FIELD),
+  );
   return Object.fromEntries(Object.entries(doc).filter(([name]) => widgetNames.has(name)));
+}
+
+/** A layout choice's object type → its layout document type: `<layoutType>_content` → `<layoutType>`. */
+const layoutTypeOf = (contentTypeName: string) => contentTypeName.slice(0, -CONTENT_SUFFIX.length);
+
+/**
+ * The layout document types (of the given choices) that have a document, published or draft:
+ * null while loading. Kept current as layouts are created or deleted.
+ */
+function useExistingLayoutTypes(choices: ObjectSchemaType[]): Set<string> | null {
+  const client = useClient({ apiVersion: "2025-02-19" });
+  const [existing, setExisting] = useState<Set<string> | null>(null);
+  const typesKey = choices.map((type) => layoutTypeOf(type.name)).join(",");
+
+  useEffect(() => {
+    const types = typesKey ? typesKey.split(",") : [];
+    if (types.length === 0) {
+      setExisting(new Set());
+      return;
+    }
+    let cancelled = false;
+    const load = () =>
+      client
+        .fetch<string[]>(
+          `array::unique(*[_type in $types && !(_id in path("versions.**"))]._type)`,
+          {
+            types,
+          },
+        )
+        .then((found) => !cancelled && setExisting(new Set(found)))
+        // Offline or failing: offer every layout rather than none.
+        .catch(() => !cancelled && setExisting((prev) => prev ?? new Set(types)));
+    load();
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const subscription = client
+      .listen(`*[_type in $types]`, { types }, { includeResult: false, visibility: "query" })
+      .subscribe({
+        // A burst of mutations (e.g. a bulk delete) reloads once.
+        next: () => {
+          clearTimeout(timer);
+          timer = setTimeout(load, 300);
+        },
+        error: () => {},
+      });
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+      subscription.unsubscribe();
+    };
+  }, [client, typesKey]);
+
+  return existing;
 }
 
 /** How many matching layouts the search list shows at once. */
@@ -363,6 +508,7 @@ const CHOOSER_TEXT = {
 function LayoutChooser({
   mode,
   choices,
+  loading = false,
   initialType,
   warning,
   onPick,
@@ -370,15 +516,16 @@ function LayoutChooser({
 }: {
   mode: keyof typeof CHOOSER_TEXT;
   choices: ObjectSchemaType[];
+  loading?: boolean;
   initialType?: string;
   warning?: string;
   onPick: (item: Omit<LayoutItem, "_key">) => void;
   onCancel?: () => void;
 }) {
   const client = useClient({ apiVersion: "2025-02-19" });
-  const [typeName, setTypeName] = useState(
-    choices.some((type) => type.name === initialType) ? initialType! : (choices[0]?.name ?? ""),
-  );
+  const [picked, setTypeName] = useState(initialType ?? "");
+  // The picked layout while it's still a choice (choices load, and change as layouts are deleted).
+  const typeName = choices.some((type) => type.name === picked) ? picked : (choices[0]?.name ?? "");
   const [copyContent, setCopyContent] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -393,7 +540,7 @@ function LayoutChooser({
       choices.map((type) => ({
         value: type.name,
         title: titleOf(type) ?? type.name,
-        widgets: type.fields.length,
+        widgets: widgetCount(type),
         search: `${titleOf(type) ?? ""} ${type.name}`.toLowerCase(),
       })),
     [choices],
@@ -411,13 +558,13 @@ function LayoutChooser({
   const pick = async () => {
     if (!contentType) return;
     if (!copyContent) {
-      onPick({ _type: contentType.name });
+      onPick(layoutItem(contentType));
       return;
     }
     setBusy(true);
     setError(null);
     try {
-      onPick({ _type: contentType.name, ...(await fetchLayoutContent(client, contentType)) });
+      onPick(layoutItem(contentType, await fetchLayoutContent(client, contentType)));
     } catch (err) {
       setError(err instanceof Error ? err.message : String(err));
     } finally {
@@ -435,7 +582,9 @@ function LayoutChooser({
               {text.title}
             </Text>
             <Text size={0} muted>
-              {choices.length} layout{choices.length === 1 ? "" : "s"} available
+              {loading
+                ? "Loading layouts…"
+                : `${choices.length} layout${choices.length === 1 ? "" : "s"} available`}
             </Text>
           </Stack>
           {onCancel && (
@@ -465,7 +614,8 @@ function LayoutChooser({
             openOnFocus
             padding={3}
             radius={2}
-            disabled={busy}
+            disabled={busy || loading}
+            loading={loading}
             value={typeName}
             options={matches}
             filterOption={() => true}
@@ -476,7 +626,13 @@ function LayoutChooser({
             }}
             renderValue={(name) => titleOf(choices.find((type) => type.name === name)) ?? ""}
             renderOption={(option) => (
-              <Card as="button" type="button" padding={3} radius={2} selected={option.value === typeName}>
+              <Card
+                as="button"
+                type="button"
+                padding={3}
+                radius={2}
+                selected={option.value === typeName}
+              >
                 <Flex align="center" gap={3}>
                   <Text size={1} muted>
                     <ThLargeIcon />
@@ -504,7 +660,7 @@ function LayoutChooser({
               : query && totalMatches === 0
                 ? "No layouts match your search."
                 : contentType
-                  ? `Selected: ${titleOf(contentType)} · ${contentType.fields.length} widget${contentType.fields.length === 1 ? "" : "s"}`
+                  ? `Selected: ${titleOf(contentType)} · ${widgetCount(contentType)} widget${widgetCount(contentType) === 1 ? "" : "s"}`
                   : "Pick a layout."}
           </Text>
         </Stack>
@@ -550,7 +706,13 @@ function LayoutChooser({
 
         <Flex gap={2} justify="flex-end">
           {onCancel && (
-            <Button icon={CloseIcon} text="Cancel" mode="ghost" disabled={busy} onClick={onCancel} />
+            <Button
+              icon={CloseIcon}
+              text="Cancel"
+              mode="ghost"
+              disabled={busy}
+              onClick={onCancel}
+            />
           )}
           <Button
             icon={text.icon}
