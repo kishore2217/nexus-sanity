@@ -1,7 +1,8 @@
 import { Button, Card, Flex, Radio, Select, Stack, Text } from "@sanity/ui";
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import {
   type ArrayOfObjectsInputProps,
+  FormInput,
   type ObjectSchemaType,
   set,
   useClient,
@@ -37,7 +38,8 @@ async function fetchLayoutContent(
 /**
  * Input for a studio page's Layout field (an array holding at most one layout). Attaching a layout
  * asks whether to start from the content already filled in for that layout under Layouts, or
- * empty. Once attached, the layout's widgets are edited as usual; "Change layout" swaps it.
+ * empty. Once attached, the layout's widgets are shown expanded right on the page (like a Nexus
+ * page's layout), rather than as a row that opens a dialog; "Change layout" swaps it.
  */
 export function LayoutPickerInput(props: ArrayOfObjectsInputProps) {
   const { value, onChange, renderDefault, schemaType, readOnly } = props;
@@ -54,6 +56,16 @@ export function LayoutPickerInput(props: ArrayOfObjectsInputProps) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const radioName = useId();
+
+  // The attached layout, as the form sees it. Its widgets render inline below, which needs the
+  // item expanded: a collapsed item has no fields to show.
+  const item = props.members.find((member) => member.kind === "item");
+  const itemKey = item?.key;
+  const collapsed = item?.kind === "item" && item.collapsed;
+  const { onItemExpand } = props;
+  useEffect(() => {
+    if (itemKey && collapsed) onItemExpand(itemKey);
+  }, [itemKey, collapsed, onItemExpand]);
 
   const attach = async () => {
     const contentType = choices.find((type) => type.name === typeName);
@@ -81,9 +93,24 @@ export function LayoutPickerInput(props: ArrayOfObjectsInputProps) {
   }
 
   if (!picking || readOnly) {
+    const layoutTitle =
+      item?.kind === "item" ? (item.item.schemaType.title ?? item.item.schemaType.name) : undefined;
     return (
       <Stack gap={3}>
-        {renderDefault(props)}
+        {itemKey ? (
+          <Card paddingLeft={3} borderLeft>
+            <Stack gap={4}>
+              {layoutTitle && (
+                <Text size={1} weight="semibold">
+                  {layoutTitle}
+                </Text>
+              )}
+              <FormInput {...props} relativePath={[{ _key: itemKey }]} />
+            </Stack>
+          </Card>
+        ) : (
+          renderDefault(props)
+        )}
         {attached && !readOnly && (
           <Flex>
             <Button

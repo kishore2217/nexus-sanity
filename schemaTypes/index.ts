@@ -2,8 +2,9 @@ import type { SchemaTypeDefinition } from "sanity";
 import { docTypes, layoutTypes, pageSubtitles, pageTypes } from "./layouts.generated";
 import { createdLabel, subtitle } from "./preview";
 import { STUDIO_PAGE_TYPE, studioPageTypes } from "./studioPage";
+import { product, PRODUCT_TYPE } from "./product";
 
-export { docTypes, STUDIO_PAGE_TYPE };
+export { docTypes, PRODUCT_TYPE, STUDIO_PAGE_TYPE };
 
 type PreviewSelection = { title?: string; createdAt?: string };
 
@@ -41,8 +42,13 @@ const pageTypesWithPreview = pageTypes.map(
 );
 
 // One document type per Nexus layout and per Nexus page, generated before every dev, build and
-// deploy, plus the Page type editors create in this studio (see ./studioPage).
-export const schemaTypes = [...layoutTypesWithPreview, ...pageTypesWithPreview, ...studioPageTypes];
+// deploy, plus the Page and Product types editors create in this studio (see ./studioPage, ./product).
+export const schemaTypes = [
+  ...layoutTypesWithPreview,
+  ...pageTypesWithPreview,
+  ...studioPageTypes,
+  product,
+];
 
 /** Names of the generated layout types, for the desk structure. */
 export const layoutTypeNames = new Set(layoutTypes.map((type) => type.name));

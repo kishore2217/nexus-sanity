@@ -1,4 +1,7 @@
 import { AddIcon } from "@sanity/icons/Add";
+import { BasketIcon } from "@sanity/icons/Basket";
+import { DocumentsIcon } from "@sanity/icons/Documents";
+import { ThLargeIcon } from "@sanity/icons/ThLarge";
 import { EditIcon } from "@sanity/icons/Edit";
 import { EyeOpenIcon } from "@sanity/icons/EyeOpen";
 import { TrashIcon } from "@sanity/icons/Trash";
@@ -10,6 +13,7 @@ import {
   layoutTypeNames,
   nexusTypeNames,
   pageTypeNames,
+  PRODUCT_TYPE,
   schemaTypes,
   STUDIO_PAGE_TYPE,
 } from "./schemaTypes";
@@ -34,13 +38,19 @@ export default defineConfig({
         S.list()
           .title("Content")
           .items([
-            S.listItem().title("Pages").child(
+            S.listItem()
+              .title("Pages")
+              .icon(DocumentsIcon)
+              .child(
                 // Nexus pages, plus pages created here (one shared type, see schemaTypes/studioPage).
                 nexusDocumentList(S, "pages", "Pages", pageTypeNames, STUDIO_PAGE_TYPE),
               ),
             S.listItem()
               .title("Layouts")
+              .icon(ThLargeIcon)
               .child(nexusDocumentList(S, "layouts", "Layouts", layoutTypeNames)),
+            S.divider(),
+            S.documentTypeListItem(PRODUCT_TYPE).title("Products").icon(BasketIcon),
           ]),
     }),
     visionTool(),

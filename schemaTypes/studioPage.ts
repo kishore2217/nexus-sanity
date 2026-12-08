@@ -16,7 +16,7 @@ export const STUDIO_PAGE_TYPE = "studioPage";
 const toLayoutContentName = (layoutType: string) => `${layoutType}_content`;
 
 /** Fields every generated layout document has; on a page they're the page's own. */
-const LAYOUT_DOC_FIELDS = new Set(["title", "slug"]);
+const LAYOUT_DOC_FIELDS = new Set(["title", "slug", "nexusLayoutId"]);
 
 type GeneratedType = { name: string; title?: string; fields?: { name: string }[] };
 

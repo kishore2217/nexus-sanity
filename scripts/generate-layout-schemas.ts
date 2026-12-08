@@ -218,6 +218,14 @@ function toWidgetFields(widgets: StoredWidget[] | undefined, where: string, ctx:
     .filter((widget) => widget.fields.length > 0);
 }
 
+/**
+ * Ids the Nexus sync writes on the documents it creates, so it can find them again. Declared
+ * (hidden, read-only) so the Studio doesn't flag them as unknown fields.
+ */
+const NEXUS_ID_FIELDS = [
+  { name: "nexusLayoutId", title: "Nexus layout id", type: "string", readOnly: true, hidden: true },
+];
+
 function toDocumentType(layout: StoredLayout, ctx: FieldContext) {
   return {
     name: layout.typeName,
@@ -226,6 +234,7 @@ function toDocumentType(layout: StoredLayout, ctx: FieldContext) {
     fields: [
       { name: "title", title: "Title", type: "string", readOnly: true },
       { name: "slug", title: "Layout id", type: "slug", readOnly: true, hidden: true },
+      ...NEXUS_ID_FIELDS,
       ...toWidgetFields(layout.widgets, layout.typeName, ctx),
     ],
   };
@@ -246,6 +255,7 @@ function toPageDocumentType(page: StoredPage, ctx: FieldContext) {
     fields: [
       { name: "title", title: "Title", type: "string", readOnly: true },
       { name: "slug", title: "Page URL", type: "slug", readOnly: true },
+      ...NEXUS_ID_FIELDS,
       ...layouts.map(({ layout, widgets }) => ({
         name: layout.fieldName,
         title: layoutLabel(layout),
