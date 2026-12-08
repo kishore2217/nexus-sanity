@@ -476,7 +476,8 @@ function useExistingLayoutTypes(choices: ObjectSchemaType[]): Set<string> | null
           clearTimeout(timer);
           timer = setTimeout(load, 300);
         },
-        error: () => {},
+        // Live updates dropped: keep the last list; a reopened page picks up changes.
+        error: () => clearTimeout(timer),
       });
     return () => {
       cancelled = true;
