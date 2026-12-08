@@ -3,7 +3,6 @@ import { BasketIcon } from "@sanity/icons/Basket";
 import { DocumentsIcon } from "@sanity/icons/Documents";
 import { ThLargeIcon } from "@sanity/icons/ThLarge";
 import { EditIcon } from "@sanity/icons/Edit";
-import { EyeOpenIcon } from "@sanity/icons/EyeOpen";
 import { TrashIcon } from "@sanity/icons/Trash";
 import { visionTool } from "@sanity/vision";
 import { defineConfig, type DocumentActionComponent } from "sanity";
@@ -18,7 +17,6 @@ import {
   STUDIO_PAGE_TYPE,
 } from "./schemaTypes";
 import { openBulkDelete } from "./components/BulkDelete";
-import { DocumentPreview } from "./components/DocumentPreview";
 import { StudioLayout } from "./components/StudioLayout";
 
 export default defineConfig({
@@ -164,14 +162,9 @@ function nexusDocumentList(
     });
 }
 
-/** A page or layout editor: the form, plus a Preview tab showing its widgets with their content. */
+/** A page or layout editor: the form only. */
 function editor(S: StructureBuilder) {
-  return S.document()
-    .id("editor")
-    .views([
-      S.view.form().icon(EditIcon),
-      S.view.component(DocumentPreview).id("preview").title("Preview").icon(EyeOpenIcon),
-    ]);
+  return S.document().id("editor").views([S.view.form().icon(EditIcon)]);
 }
 
 /** Shows an action in the document header's "⋯" menu as well as the footer menu by Publish. */
