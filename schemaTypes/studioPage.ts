@@ -1,12 +1,12 @@
 import { DocumentIcon } from "@sanity/icons/Document";
 import { defineArrayMember, defineField, defineType, type SchemaTypeDefinition } from "sanity";
-import { LayoutPickerInput } from "../components/LayoutPicker";
+import { LayoutPickerInput, MAX_LAYOUTS } from "../components/LayoutPicker";
 import { layoutTypes } from "./layouts.generated";
 import { createdLabel, subtitle } from "./preview";
 
 /**
- * Pages editors create in this studio, independent of Nexus: a title, a URL and one attached
- * layout. Unlike Nexus pages (one generated type per page), these share one document type, so a
+ * Pages editors create in this studio, independent of Nexus: a title, a URL and one or more
+ * layouts. Unlike Nexus pages (one generated type per page), these share one document type, so a
  * new page needs no rebuild — only a new layout does, since its widgets come from the generated
  * layout types.
  */
@@ -14,6 +14,9 @@ export const STUDIO_PAGE_TYPE = "studioPage";
 
 /** The object type that holds a layout's widgets on a studio page: `<layoutType>_content`. */
 const toLayoutContentName = (layoutType: string) => `${layoutType}_content`;
+
+/** How many of a page's layouts its list preview names; more show as "…". */
+const PREVIEW_LAYOUTS = 3;
 
 /** Fields every generated layout document has; on a page they're the page's own. */
 const LAYOUT_DOC_FIELDS = new Set(["title", "slug", "nexusLayoutId"]);
@@ -58,33 +61,53 @@ const studioPage = defineType({
       options: { source: "title", maxLength: 96 },
       validation: (rule) => rule.required(),
     }),
-    // An array of at most one item: Sanity's way to hold one of several object types. Layouts are
-    // attached through LayoutPickerInput, which asks whether to copy the layout's existing content
-    // (from the Layouts list) or start empty, so the array's own add actions are turned off.
+    // The page's layouts, top to bottom. The same layout may appear more than once (each copy has
+    // its own content). Layouts are added, replaced, reordered and removed through
+    // LayoutPickerInput (empty, or copying the content filled in under Layouts), so the array's own
+    // add actions are turned off. The field name stays `layout` so pages saved when a page held
+    // one layout keep working unchanged.
     ...(layoutContentTypes.length > 0
       ? [
           defineField({
             name: "layout",
-            title: "Layout",
-            description: "The layout this page uses. Attach one, then fill in its widgets.",
+            title: "Layouts",
+            description:
+              "The layouts this page uses, top to bottom. Add one or more, then fill in their widgets.",
             type: "array",
             of: layoutContentTypes.map((type) => defineArrayMember({ type: type.name })),
             options: { disableActions: ["add", "addBefore", "addAfter", "duplicate", "copy"] },
             components: { input: LayoutPickerInput },
-            validation: (rule) => rule.required().min(1).max(1).error("Attach exactly one layout"),
+            validation: (rule) => [
+              rule.required().min(1).error("Attach at least one layout"),
+              rule.max(MAX_LAYOUTS).error(`A page holds at most ${MAX_LAYOUTS} layouts`),
+            ],
           }),
         ]
       : []),
   ],
   preview: {
-    select: { title: "title", createdAt: "_createdAt", layoutType: "layout.0._type" },
-    prepare: ({ title, createdAt, layoutType }) => ({
-      title: title || "Untitled page",
-      subtitle: subtitle(
-        createdLabel(createdAt),
-        layoutType ? layoutTitles[layoutType] : "No layout attached",
+    select: {
+      title: "title",
+      createdAt: "_createdAt",
+      ...Object.fromEntries(
+        Array.from({ length: PREVIEW_LAYOUTS + 1 }, (_, i) => [`layout${i}`, `layout.${i}._type`]),
       ),
-    }),
+    },
+    prepare: ({ title, createdAt, ...selected }: Record<string, string | undefined>) => {
+      const types = Array.from({ length: PREVIEW_LAYOUTS + 1 }, (_, i) => selected[`layout${i}`]);
+      const names = types
+        .slice(0, PREVIEW_LAYOUTS)
+        .filter((type): type is string => !!type)
+        .map((type) => layoutTitles[type] ?? "Unknown layout");
+      const more = types[PREVIEW_LAYOUTS] ? ", …" : "";
+      return {
+        title: title || "Untitled page",
+        subtitle: subtitle(
+          createdLabel(createdAt),
+          names.length ? names.join(", ") + more : "No layout attached",
+        ),
+      };
+    },
   },
 });
 
