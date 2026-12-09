@@ -3,14 +3,17 @@ import { BasketIcon } from "@sanity/icons/Basket";
 import { DocumentsIcon } from "@sanity/icons/Documents";
 import { ThLargeIcon } from "@sanity/icons/ThLarge";
 import { EditIcon } from "@sanity/icons/Edit";
+import { FolderIcon } from "@sanity/icons/Folder";
 import { TrashIcon } from "@sanity/icons/Trash";
 import { visionTool } from "@sanity/vision";
 import { defineConfig, type DocumentActionComponent } from "sanity";
 import { structureTool, type StructureBuilder } from "sanity/structure";
 import {
+  categoryTypeNames,
   docTypes,
   layoutTypeNames,
   nexusTypeNames,
+  pageCategories,
   pageTypeNames,
   PRODUCT_TYPE,
   schemaTypes,
@@ -40,9 +43,31 @@ export default defineConfig({
               .title("Pages")
               .icon(DocumentsIcon)
               .child(
-                // Nexus pages, plus pages created here (one shared type, see schemaTypes/studioPage).
-                nexusDocumentList(S, "pages", "Pages", pageTypeNames, STUDIO_PAGE_TYPE),
+                // Nexus pages without a category, plus pages created here (one shared type, see
+                // schemaTypes/studioPage).
+                nexusDocumentList(
+                  S,
+                  "pages",
+                  "Pages",
+                  new Set([...pageTypeNames].filter((type) => !categoryTypeNames.has(type))),
+                  STUDIO_PAGE_TYPE,
+                ),
               ),
+            // One list per Nexus page category (e.g. PLP), holding its pages.
+            ...pageCategories.map((category) =>
+              S.listItem()
+                .id(category.typeName)
+                .title(category.title)
+                .icon(FolderIcon)
+                .child(
+                  nexusDocumentList(
+                    S,
+                    category.typeName,
+                    category.title,
+                    new Set([category.typeName]),
+                  ),
+                ),
+            ),
             S.listItem()
               .title("Layouts")
               .icon(ThLargeIcon)

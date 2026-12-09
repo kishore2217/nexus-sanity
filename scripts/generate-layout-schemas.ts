@@ -8,7 +8,14 @@
  * version changes), the sync saves its schema in a `nexusPageType` document: Page → Layouts →
  * Widgets, i.e. one object field per layout, holding one object field per widget.
  *
- * This script reads both and writes `schemaTypes/layouts.generated.ts` (`layoutTypes`, `pageTypes`).
+ * Pages are grouped by their Nexus category: every page is a document of its category's type
+ * (pages without a category are under the default "Pages" category, type `pages`). The sync keeps
+ * each category's schema in a `nexusCategoryType` document: the union of its pages' layout fields.
+ * A `nexusPageType` document with a `categoryId` belongs to that category and gets no type of its
+ * own; older ones without it (exported before categories) still do.
+ *
+ * This script reads all three and writes `schemaTypes/layouts.generated.ts` (`layoutTypes`,
+ * `pageTypes` with one type per category, and `pageCategories` for the desk).
  *
  * Runs before `dev`, `build` and `deploy` (see package.json), as the signed-in Sanity user:
  *   sanity exec scripts/generate-layout-schemas.ts --with-user-token
@@ -50,10 +57,23 @@ type StoredPageLayout = {
 };
 type StoredPage = {
   pageId?: string;
+  /** Set once the page is exported into a category: its documents are of that category's type. */
+  categoryId?: string;
   typeName: string;
   title?: string;
   layouts?: StoredPageLayout[];
 };
+
+/** A page category's type (`nexusCategoryType`): its pages' layout fields, merged by the sync. */
+type StoredCategory = {
+  categoryId: string;
+  typeName: string;
+  title?: string;
+  layouts?: StoredPageLayout[];
+};
+
+/** The category of pages without one; listed as the desk's "Pages". Same id as the sync's. */
+const DEFAULT_CATEGORY_ID = "pages";
 
 const OUTPUT = resolve(process.cwd(), "schemaTypes/layouts.generated.ts");
 const JSON_ROWS = 6;
@@ -105,7 +125,9 @@ const QUERY = `{
   "layouts": *[_type == "nexusLayoutType" && !(_id in path("drafts.**"))]
     | order(title asc){layoutId, typeName, title, widgets},
   "pages": *[_type == "nexusPageType" && !(_id in path("drafts.**"))]
-    | order(title asc){pageId, typeName, title, layouts}
+    | order(title asc){pageId, categoryId, typeName, title, layouts},
+  "categories": *[_type == "nexusCategoryType" && !(_id in path("drafts.**"))]
+    | order(title asc){categoryId, typeName, title, layouts}
 }`;
 
 /** Same rule as the Nexus sync (`toIdPart`): characters outside `[A-Za-z0-9_-]` become `_`. */
@@ -297,22 +319,45 @@ function toPageSubtitle(page: StoredPage): string {
 
 async function main() {
   const client = getCliClient({ apiVersion: "2025-02-19" });
-  const result = await client.fetch<{ layouts: StoredLayout[]; pages: StoredPage[] }>(QUERY);
+  const result = await client.fetch<{
+    layouts: StoredLayout[];
+    pages: StoredPage[];
+    categories: StoredCategory[];
+  }>(QUERY);
   const layouts = validNamed(result.layouts, (l) => l.typeName, "layout type");
+  // Every page, for its document id → type; pages in a category share their category's type.
+  const allPages = result.pages ?? [];
+  // Category types, then the pages exported before categories (each its own type).
+  const pageLikeTypes: StoredPage[] = [
+    ...(result.categories ?? []).map((c) => ({
+      typeName: c.typeName,
+      title: c.title,
+      layouts: c.layouts,
+    })),
+    ...allPages.filter((p) => !p.categoryId),
+  ];
   // Layout and page types share one schema namespace, so a page can't reuse a layout's name.
   const layoutNames = new Set(layouts.map((l) => l.typeName));
-  const pages = validNamed(result.pages, (p) => p.typeName, "page type").filter((page) => {
+  const pages = validNamed(pageLikeTypes, (p) => p.typeName, "page type").filter((page) => {
     if (!layoutNames.has(page.typeName)) return true;
     console.warn(`Skipping page type: name "${page.typeName}" is already a layout type`);
     return false;
   });
+  const pageTypeNames = new Set(pages.map((p) => p.typeName));
+  // The desk lists each named category on its own; the default one is "Pages".
+  const pageCategories = (result.categories ?? [])
+    .filter((c) => c.categoryId !== DEFAULT_CATEGORY_ID && pageTypeNames.has(c.typeName))
+    .map((c) => ({ typeName: c.typeName, title: c.title ?? c.typeName }));
   const ctx: FieldContext = {
     documentTypes: new Set([...layoutNames, ...pages.map((p) => p.typeName)]),
   };
   const layoutTypes = layouts.map((layout) => toDocumentType(layout, ctx));
   const pageTypes = pages.map((page) => toPageDocumentType(page, ctx));
   const pageSubtitles = Object.fromEntries(pages.map((p) => [p.typeName, toPageSubtitle(p)]));
-  const docTypes = toDocTypes(layouts, pages);
+  const docTypes = toDocTypes(
+    layouts,
+    allPages.filter((p) => pageTypeNames.has(p.typeName)),
+  );
   const layoutIds = Object.fromEntries(
     layouts.filter((l) => l.layoutId).map((l) => [l.typeName, l.layoutId]),
   );
@@ -331,6 +376,9 @@ async function main() {
     "/** Content document id → its type: the desk opens documents without a type lookup. */",
     `export const docTypes: Record<string, string> = ${JSON.stringify(docTypes, null, 2)}`,
     "",
+    "/** Nexus page categories (not the default \"Pages\"): one desk list each, e.g. PLP. */",
+    `export const pageCategories: {typeName: string; title: string}[] = ${JSON.stringify(pageCategories, null, 2)}`,
+    "",
     "/** Layout type → its Nexus layout id, stored with each layout a studio page uses. */",
     `export const layoutIds: Record<string, string> = ${JSON.stringify(layoutIds, null, 2)}`,
     "",
@@ -340,6 +388,7 @@ async function main() {
   const names = (types: { name: string }[]) => types.map((t) => t.name).join(", ");
   console.log(`Generated ${layoutTypes.length} layout type(s): ${names(layoutTypes)}`);
   console.log(`Generated ${pageTypes.length} page type(s): ${names(pageTypes)}`);
+  console.log(`Page categories: ${pageCategories.map((c) => c.title).join(", ") || "none"}`);
 }
 
 main().catch((error) => {

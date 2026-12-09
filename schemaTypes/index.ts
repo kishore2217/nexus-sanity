@@ -1,10 +1,16 @@
 import type { SchemaTypeDefinition } from "sanity";
-import { docTypes, layoutTypes, pageSubtitles, pageTypes } from "./layouts.generated";
+import {
+  docTypes,
+  layoutTypes,
+  pageCategories,
+  pageSubtitles,
+  pageTypes,
+} from "./layouts.generated";
 import { createdLabel, subtitle } from "./preview";
 import { STUDIO_PAGE_TYPE, studioPageTypes } from "./studioPage";
 import { product, PRODUCT_TYPE } from "./product";
 
-export { docTypes, PRODUCT_TYPE, STUDIO_PAGE_TYPE };
+export { docTypes, pageCategories, PRODUCT_TYPE, STUDIO_PAGE_TYPE };
 
 type PreviewSelection = { title?: string; createdAt?: string };
 
@@ -53,8 +59,11 @@ export const schemaTypes = [
 /** Names of the generated layout types, for the desk structure. */
 export const layoutTypeNames = new Set(layoutTypes.map((type) => type.name));
 
-/** Names of the generated page types, for the desk structure. */
+/** Names of the generated page types (category types included), for the desk structure. */
 export const pageTypeNames = new Set(pageTypes.map((type) => type.name));
+
+/** Page types the desk lists under a category of their own (e.g. PLP) rather than "Pages". */
+export const categoryTypeNames = new Set(pageCategories.map((category) => category.typeName));
 
 /** Every type Nexus owns: editors fill these documents, never create or duplicate them. */
 export const nexusTypeNames = new Set([...layoutTypeNames, ...pageTypeNames]);
