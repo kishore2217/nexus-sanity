@@ -2530,7 +2530,7 @@ export const pageTypes = [
       },
       {
         "name": "homeLayout",
-        "title": "home layout (v1)",
+        "title": "home layout (v3)",
         "type": "object",
         "options": {
           "collapsible": true,
@@ -3275,7 +3275,7 @@ export const pageSubtitles: Record<string, string> = {
   "page_test_home_6_c8a5e8": "TEST STORE LAYOUT (v1) · Test",
   "page_test_page_5_7baada": "TEST STORE LAYOUT (v1) · Test",
   "page_test_plp_31bea8": "Test layout (v1) · Test Widget",
-  "page_home_f8a4f1": "home layout (v1) · Aether Nav, Aether Hero, Aether Hero Copy, Aether Footer",
+  "page_home_f8a4f1": "home layout (v3) · Aether Nav, Aether Hero, Aether Hero Copy, Aether Footer",
   "page_test212_9a2527": "Aether Home Layout (v4) · Aether Nav, Aether Hero, Aether Footer, Aether Footer 2"
 }
 
