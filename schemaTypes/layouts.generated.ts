@@ -379,6 +379,285 @@ export const layoutTypes = [
             "readOnly": true
           }
         ]
+      },
+      {
+        "name": "aetherNav",
+        "title": "Aether Nav",
+        "type": "object",
+        "options": {
+          "collapsible": true,
+          "collapsed": false
+        },
+        "fields": [
+          {
+            "name": "brandName",
+            "title": "Brand Name",
+            "type": "string"
+          },
+          {
+            "name": "link1",
+            "title": "Nav Link 1",
+            "type": "string"
+          },
+          {
+            "name": "link1Href",
+            "title": "Link 1 URL",
+            "type": "url"
+          },
+          {
+            "name": "link2",
+            "title": "Nav Link 2",
+            "type": "string"
+          },
+          {
+            "name": "link2Href",
+            "title": "Link 2 URL",
+            "type": "url"
+          },
+          {
+            "name": "link3",
+            "title": "Nav Link 3",
+            "type": "string"
+          },
+          {
+            "name": "link3Href",
+            "title": "Link 3 URL",
+            "type": "url"
+          },
+          {
+            "name": "link4",
+            "title": "Nav Link 4",
+            "type": "string"
+          },
+          {
+            "name": "link4Href",
+            "title": "Link 4 URL",
+            "type": "url"
+          },
+          {
+            "name": "ctaLabel",
+            "title": "CTA Button Text",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "name": "aetherHero",
+        "title": "Aether Hero",
+        "type": "object",
+        "options": {
+          "collapsible": true,
+          "collapsed": false
+        },
+        "fields": [
+          {
+            "name": "videoSrc",
+            "title": "Background Video URL (.mp4)",
+            "type": "url"
+          },
+          {
+            "name": "eyebrow",
+            "title": "Eyebrow Text",
+            "type": "string"
+          },
+          {
+            "name": "headlinePart1",
+            "title": "Headline (solid)",
+            "type": "string"
+          },
+          {
+            "name": "headlinePart2",
+            "title": "Headline (outline)",
+            "type": "string"
+          },
+          {
+            "name": "subtitle",
+            "title": "Subtitle",
+            "type": "string"
+          },
+          {
+            "name": "btnLabel",
+            "title": "Button Label",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "name": "aetherHeroCopy",
+        "title": "Aether Hero Copy",
+        "type": "object",
+        "options": {
+          "collapsible": true,
+          "collapsed": false
+        },
+        "fields": [
+          {
+            "name": "videoSrc",
+            "title": "Background Video URL (.mp4)",
+            "type": "url"
+          },
+          {
+            "name": "eyebrow",
+            "title": "Eyebrow Text",
+            "type": "string"
+          },
+          {
+            "name": "headlinePart1",
+            "title": "Headline (solid)",
+            "type": "string"
+          },
+          {
+            "name": "headlinePart2",
+            "title": "Headline (outline)",
+            "type": "string"
+          },
+          {
+            "name": "subtitle",
+            "title": "Subtitle",
+            "type": "string"
+          },
+          {
+            "name": "btnLabel",
+            "title": "Button Label",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "name": "aetherFooter",
+        "title": "Aether Footer",
+        "type": "object",
+        "options": {
+          "collapsible": true,
+          "collapsed": false
+        },
+        "fields": [
+          {
+            "name": "brand",
+            "title": "Brand Name",
+            "type": "string"
+          },
+          {
+            "name": "tagline",
+            "title": "Tagline",
+            "type": "text"
+          },
+          {
+            "name": "hqText",
+            "title": "HQ Location",
+            "type": "text"
+          },
+          {
+            "name": "c1l1",
+            "title": "Col 1 Link 1",
+            "type": "string"
+          },
+          {
+            "name": "c1l1Href",
+            "title": "Col 1 Link 1 URL",
+            "type": "url"
+          },
+          {
+            "name": "c1l2",
+            "title": "Col 1 Link 2",
+            "type": "string"
+          },
+          {
+            "name": "c1l2Href",
+            "title": "Col 1 Link 2 URL",
+            "type": "url"
+          },
+          {
+            "name": "c1l3",
+            "title": "Col 1 Link 3",
+            "type": "string"
+          },
+          {
+            "name": "c1l3Href",
+            "title": "Col 1 Link 3 URL",
+            "type": "url"
+          },
+          {
+            "name": "c2l1",
+            "title": "Col 2 Link 1",
+            "type": "string"
+          },
+          {
+            "name": "c2l1Href",
+            "title": "Col 2 Link 1 URL",
+            "type": "url"
+          },
+          {
+            "name": "c2l2",
+            "title": "Col 2 Link 2",
+            "type": "string"
+          },
+          {
+            "name": "c2l2Href",
+            "title": "Col 2 Link 2 URL",
+            "type": "url"
+          },
+          {
+            "name": "c2l3",
+            "title": "Col 2 Link 3",
+            "type": "string"
+          },
+          {
+            "name": "c2l3Href",
+            "title": "Col 2 Link 3 URL",
+            "type": "url"
+          },
+          {
+            "name": "c2l4",
+            "title": "Col 2 Link 4",
+            "type": "string"
+          },
+          {
+            "name": "c2l4Href",
+            "title": "Col 2 Link 4 URL",
+            "type": "url"
+          },
+          {
+            "name": "c3l1",
+            "title": "Col 3 Link 1",
+            "type": "string"
+          },
+          {
+            "name": "c3l1Href",
+            "title": "Col 3 Link 1 URL",
+            "type": "url"
+          },
+          {
+            "name": "c3l2",
+            "title": "Col 3 Link 2",
+            "type": "string"
+          },
+          {
+            "name": "c3l2Href",
+            "title": "Col 3 Link 2 URL",
+            "type": "url"
+          },
+          {
+            "name": "c3l3",
+            "title": "Col 3 Link 3",
+            "type": "string"
+          },
+          {
+            "name": "c3l3Href",
+            "title": "Col 3 Link 3 URL",
+            "type": "url"
+          },
+          {
+            "name": "copyright",
+            "title": "Copyright",
+            "type": "string"
+          },
+          {
+            "name": "legal",
+            "title": "Legal Link Text",
+            "type": "string"
+          }
+        ]
       }
     ]
   },
@@ -421,6 +700,244 @@ export const layoutTypes = [
             "title": "Layout version id",
             "type": "string",
             "readOnly": true
+          }
+        ]
+      },
+      {
+        "name": "aetherNav",
+        "title": "Aether Nav",
+        "type": "object",
+        "options": {
+          "collapsible": true,
+          "collapsed": false
+        },
+        "fields": [
+          {
+            "name": "brandName",
+            "title": "Brand Name",
+            "type": "string"
+          },
+          {
+            "name": "link1",
+            "title": "Nav Link 1",
+            "type": "string"
+          },
+          {
+            "name": "link1Href",
+            "title": "Link 1 URL",
+            "type": "url"
+          },
+          {
+            "name": "link2",
+            "title": "Nav Link 2",
+            "type": "string"
+          },
+          {
+            "name": "link2Href",
+            "title": "Link 2 URL",
+            "type": "url"
+          },
+          {
+            "name": "link3",
+            "title": "Nav Link 3",
+            "type": "string"
+          },
+          {
+            "name": "link3Href",
+            "title": "Link 3 URL",
+            "type": "url"
+          },
+          {
+            "name": "link4",
+            "title": "Nav Link 4",
+            "type": "string"
+          },
+          {
+            "name": "link4Href",
+            "title": "Link 4 URL",
+            "type": "url"
+          },
+          {
+            "name": "ctaLabel",
+            "title": "CTA Button Text",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "name": "aetherHero",
+        "title": "Aether Hero",
+        "type": "object",
+        "options": {
+          "collapsible": true,
+          "collapsed": false
+        },
+        "fields": [
+          {
+            "name": "videoSrc",
+            "title": "Background Video URL (.mp4)",
+            "type": "url"
+          },
+          {
+            "name": "eyebrow",
+            "title": "Eyebrow Text",
+            "type": "string"
+          },
+          {
+            "name": "headlinePart1",
+            "title": "Headline (solid)",
+            "type": "string"
+          },
+          {
+            "name": "headlinePart2",
+            "title": "Headline (outline)",
+            "type": "string"
+          },
+          {
+            "name": "subtitle",
+            "title": "Subtitle",
+            "type": "string"
+          },
+          {
+            "name": "btnLabel",
+            "title": "Button Label",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "name": "aetherFooter",
+        "title": "Aether Footer",
+        "type": "object",
+        "options": {
+          "collapsible": true,
+          "collapsed": false
+        },
+        "fields": [
+          {
+            "name": "brand",
+            "title": "Brand Name",
+            "type": "string"
+          },
+          {
+            "name": "tagline",
+            "title": "Tagline",
+            "type": "text"
+          },
+          {
+            "name": "hqText",
+            "title": "HQ Location",
+            "type": "text"
+          },
+          {
+            "name": "c1l1",
+            "title": "Col 1 Link 1",
+            "type": "string"
+          },
+          {
+            "name": "c1l1Href",
+            "title": "Col 1 Link 1 URL",
+            "type": "url"
+          },
+          {
+            "name": "c1l2",
+            "title": "Col 1 Link 2",
+            "type": "string"
+          },
+          {
+            "name": "c1l2Href",
+            "title": "Col 1 Link 2 URL",
+            "type": "url"
+          },
+          {
+            "name": "c1l3",
+            "title": "Col 1 Link 3",
+            "type": "string"
+          },
+          {
+            "name": "c1l3Href",
+            "title": "Col 1 Link 3 URL",
+            "type": "url"
+          },
+          {
+            "name": "c2l1",
+            "title": "Col 2 Link 1",
+            "type": "string"
+          },
+          {
+            "name": "c2l1Href",
+            "title": "Col 2 Link 1 URL",
+            "type": "url"
+          },
+          {
+            "name": "c2l2",
+            "title": "Col 2 Link 2",
+            "type": "string"
+          },
+          {
+            "name": "c2l2Href",
+            "title": "Col 2 Link 2 URL",
+            "type": "url"
+          },
+          {
+            "name": "c2l3",
+            "title": "Col 2 Link 3",
+            "type": "string"
+          },
+          {
+            "name": "c2l3Href",
+            "title": "Col 2 Link 3 URL",
+            "type": "url"
+          },
+          {
+            "name": "c2l4",
+            "title": "Col 2 Link 4",
+            "type": "string"
+          },
+          {
+            "name": "c2l4Href",
+            "title": "Col 2 Link 4 URL",
+            "type": "url"
+          },
+          {
+            "name": "c3l1",
+            "title": "Col 3 Link 1",
+            "type": "string"
+          },
+          {
+            "name": "c3l1Href",
+            "title": "Col 3 Link 1 URL",
+            "type": "url"
+          },
+          {
+            "name": "c3l2",
+            "title": "Col 3 Link 2",
+            "type": "string"
+          },
+          {
+            "name": "c3l2Href",
+            "title": "Col 3 Link 2 URL",
+            "type": "url"
+          },
+          {
+            "name": "c3l3",
+            "title": "Col 3 Link 3",
+            "type": "string"
+          },
+          {
+            "name": "c3l3Href",
+            "title": "Col 3 Link 3 URL",
+            "type": "url"
+          },
+          {
+            "name": "copyright",
+            "title": "Copyright",
+            "type": "string"
+          },
+          {
+            "name": "legal",
+            "title": "Legal Link Text",
+            "type": "string"
           }
         ]
       }
