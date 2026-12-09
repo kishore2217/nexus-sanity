@@ -3686,6 +3686,351 @@ export const pageTypes = [
     ]
   },
   {
+    "name": "category_plp_91bee8",
+    "title": "plp page",
+    "type": "document",
+    "fields": [
+      {
+        "name": "title",
+        "title": "Title",
+        "type": "string",
+        "readOnly": true
+      },
+      {
+        "name": "slug",
+        "title": "Page URL",
+        "type": "slug",
+        "readOnly": true
+      },
+      {
+        "name": "metaData",
+        "title": "Nexus metadata",
+        "type": "object",
+        "readOnly": true,
+        "options": {
+          "collapsible": true,
+          "collapsed": true
+        },
+        "fields": [
+          {
+            "name": "layoutId",
+            "title": "Layout id",
+            "type": "string",
+            "readOnly": true
+          },
+          {
+            "name": "layoutVersionId",
+            "title": "Layout version id",
+            "type": "string",
+            "readOnly": true
+          },
+          {
+            "name": "streakPageId",
+            "title": "Streak page id",
+            "type": "string",
+            "readOnly": true
+          },
+          {
+            "name": "renderId",
+            "title": "Render id",
+            "type": "string",
+            "readOnly": true
+          }
+        ]
+      },
+      {
+        "name": "homeLayout",
+        "title": "home layout (v3)",
+        "type": "object",
+        "options": {
+          "collapsible": true,
+          "collapsed": false
+        },
+        "fields": [
+          {
+            "name": "aetherNav",
+            "title": "Aether Nav",
+            "type": "object",
+            "options": {
+              "collapsible": true,
+              "collapsed": false
+            },
+            "fields": [
+              {
+                "name": "brandName",
+                "title": "Brand Name",
+                "type": "string"
+              },
+              {
+                "name": "link1",
+                "title": "Nav Link 1",
+                "type": "string"
+              },
+              {
+                "name": "link1Href",
+                "title": "Link 1 URL",
+                "type": "url"
+              },
+              {
+                "name": "link2",
+                "title": "Nav Link 2",
+                "type": "string"
+              },
+              {
+                "name": "link2Href",
+                "title": "Link 2 URL",
+                "type": "url"
+              },
+              {
+                "name": "link3",
+                "title": "Nav Link 3",
+                "type": "string"
+              },
+              {
+                "name": "link3Href",
+                "title": "Link 3 URL",
+                "type": "url"
+              },
+              {
+                "name": "link4",
+                "title": "Nav Link 4",
+                "type": "string"
+              },
+              {
+                "name": "link4Href",
+                "title": "Link 4 URL",
+                "type": "url"
+              },
+              {
+                "name": "ctaLabel",
+                "title": "CTA Button Text",
+                "type": "string"
+              }
+            ]
+          },
+          {
+            "name": "aetherHero",
+            "title": "Aether Hero",
+            "type": "object",
+            "options": {
+              "collapsible": true,
+              "collapsed": false
+            },
+            "fields": [
+              {
+                "name": "videoSrc",
+                "title": "Background Video URL (.mp4)",
+                "type": "url"
+              },
+              {
+                "name": "eyebrow",
+                "title": "Eyebrow Text",
+                "type": "string"
+              },
+              {
+                "name": "headlinePart1",
+                "title": "Headline (solid)",
+                "type": "string"
+              },
+              {
+                "name": "headlinePart2",
+                "title": "Headline (outline)",
+                "type": "string"
+              },
+              {
+                "name": "subtitle",
+                "title": "Subtitle",
+                "type": "string"
+              },
+              {
+                "name": "btnLabel",
+                "title": "Button Label",
+                "type": "string"
+              }
+            ]
+          },
+          {
+            "name": "aetherHeroCopy",
+            "title": "Aether Hero Copy",
+            "type": "object",
+            "options": {
+              "collapsible": true,
+              "collapsed": false
+            },
+            "fields": [
+              {
+                "name": "videoSrc",
+                "title": "Background Video URL (.mp4)",
+                "type": "url"
+              },
+              {
+                "name": "eyebrow",
+                "title": "Eyebrow Text",
+                "type": "string"
+              },
+              {
+                "name": "headlinePart1",
+                "title": "Headline (solid)",
+                "type": "string"
+              },
+              {
+                "name": "headlinePart2",
+                "title": "Headline (outline)",
+                "type": "string"
+              },
+              {
+                "name": "subtitle",
+                "title": "Subtitle",
+                "type": "string"
+              },
+              {
+                "name": "btnLabel",
+                "title": "Button Label",
+                "type": "string"
+              }
+            ]
+          },
+          {
+            "name": "aetherFooter",
+            "title": "Aether Footer",
+            "type": "object",
+            "options": {
+              "collapsible": true,
+              "collapsed": false
+            },
+            "fields": [
+              {
+                "name": "brand",
+                "title": "Brand Name",
+                "type": "string"
+              },
+              {
+                "name": "tagline",
+                "title": "Tagline",
+                "type": "text"
+              },
+              {
+                "name": "hqText",
+                "title": "HQ Location",
+                "type": "text"
+              },
+              {
+                "name": "c1l1",
+                "title": "Col 1 Link 1",
+                "type": "string"
+              },
+              {
+                "name": "c1l1Href",
+                "title": "Col 1 Link 1 URL",
+                "type": "url"
+              },
+              {
+                "name": "c1l2",
+                "title": "Col 1 Link 2",
+                "type": "string"
+              },
+              {
+                "name": "c1l2Href",
+                "title": "Col 1 Link 2 URL",
+                "type": "url"
+              },
+              {
+                "name": "c1l3",
+                "title": "Col 1 Link 3",
+                "type": "string"
+              },
+              {
+                "name": "c1l3Href",
+                "title": "Col 1 Link 3 URL",
+                "type": "url"
+              },
+              {
+                "name": "c2l1",
+                "title": "Col 2 Link 1",
+                "type": "string"
+              },
+              {
+                "name": "c2l1Href",
+                "title": "Col 2 Link 1 URL",
+                "type": "url"
+              },
+              {
+                "name": "c2l2",
+                "title": "Col 2 Link 2",
+                "type": "string"
+              },
+              {
+                "name": "c2l2Href",
+                "title": "Col 2 Link 2 URL",
+                "type": "url"
+              },
+              {
+                "name": "c2l3",
+                "title": "Col 2 Link 3",
+                "type": "string"
+              },
+              {
+                "name": "c2l3Href",
+                "title": "Col 2 Link 3 URL",
+                "type": "url"
+              },
+              {
+                "name": "c2l4",
+                "title": "Col 2 Link 4",
+                "type": "string"
+              },
+              {
+                "name": "c2l4Href",
+                "title": "Col 2 Link 4 URL",
+                "type": "url"
+              },
+              {
+                "name": "c3l1",
+                "title": "Col 3 Link 1",
+                "type": "string"
+              },
+              {
+                "name": "c3l1Href",
+                "title": "Col 3 Link 1 URL",
+                "type": "url"
+              },
+              {
+                "name": "c3l2",
+                "title": "Col 3 Link 2",
+                "type": "string"
+              },
+              {
+                "name": "c3l2Href",
+                "title": "Col 3 Link 2 URL",
+                "type": "url"
+              },
+              {
+                "name": "c3l3",
+                "title": "Col 3 Link 3",
+                "type": "string"
+              },
+              {
+                "name": "c3l3Href",
+                "title": "Col 3 Link 3 URL",
+                "type": "url"
+              },
+              {
+                "name": "copyright",
+                "title": "Copyright",
+                "type": "string"
+              },
+              {
+                "name": "legal",
+                "title": "Legal Link Text",
+                "type": "string"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
     "name": "page_test212_9a2527",
     "title": "test212",
     "type": "document",
@@ -4142,6 +4487,7 @@ export const pageSubtitles: Record<string, string> = {
   "page_test_page_5_7baada": "TEST STORE LAYOUT (v1) · Test",
   "page_test_plp_31bea8": "Test layout (v1) · Test Widget",
   "page_home_f8a4f1": "home layout (v3) · Aether Nav, Aether Hero, Aether Hero Copy, Aether Footer",
+  "category_plp_91bee8": "home layout (v3) · Aether Nav, Aether Hero, Aether Hero Copy, Aether Footer",
   "page_test212_9a2527": "Aether Home Layout (v4) · Aether Nav, Aether Hero, Aether Footer, Aether Footer 2"
 }
 
@@ -4164,6 +4510,7 @@ export const docTypes: Record<string, string> = {
   "nexusPage-7baadaef-bb87-45c0-ae02-82907aa5c65f": "page_test_page_5_7baada",
   "nexusPage-31bea873-1fe2-404c-a926-ad4d15dc8df5": "page_test_plp_31bea8",
   "nexusPage-f8a4f1ef-cfce-4e5e-8267-e89566c1a74b": "page_home_f8a4f1",
+  "nexusPage-94f85f0f-4fa3-46ee-ad2d-f97836e18f48": "category_plp_91bee8",
   "nexusPage-9a25272c-8376-4a51-9aff-6dc25bb4c0f7": "page_test212_9a2527"
 }
 
