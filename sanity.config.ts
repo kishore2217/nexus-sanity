@@ -1,5 +1,4 @@
 import { AddIcon } from "@sanity/icons/Add";
-import { BasketIcon } from "@sanity/icons/Basket";
 import { DocumentsIcon } from "@sanity/icons/Documents";
 import { ThLargeIcon } from "@sanity/icons/ThLarge";
 import { EditIcon } from "@sanity/icons/Edit";
@@ -11,15 +10,16 @@ import { structureTool, type StructureBuilder } from "sanity/structure";
 import {
   categoryTypeNames,
   docTypes,
+  isNexusDocumentId,
   layoutTypeNames,
   nexusTypeNames,
   pageCategories,
   pageTypeNames,
-  PRODUCT_TYPE,
   schemaTypes,
   STUDIO_PAGE_TYPE,
 } from "./schemaTypes";
 import { openBulkDelete } from "./components/BulkDelete";
+import { ClearContentAction } from "./components/ClearContentAction";
 import { StudioLayout } from "./components/StudioLayout";
 
 export default defineConfig({
@@ -53,7 +53,8 @@ export default defineConfig({
                   STUDIO_PAGE_TYPE,
                 ),
               ),
-            // One list per Nexus page category (e.g. PLP), holding its pages.
+            // One list per Nexus page category (e.g. PLP), holding its pages. Its "New" button adds
+            // a document of the category's type: same schema as the pages Nexus exported to it.
             ...pageCategories.map((category) =>
               S.listItem()
                 .id(category.typeName)
@@ -65,6 +66,7 @@ export default defineConfig({
                     category.typeName,
                     category.title,
                     new Set([category.typeName]),
+                    category.typeName,
                   ),
                 ),
             ),
@@ -72,8 +74,6 @@ export default defineConfig({
               .title("Layouts")
               .icon(ThLargeIcon)
               .child(nexusDocumentList(S, "layouts", "Layouts", layoutTypeNames)),
-            S.divider(),
-            S.documentTypeListItem(PRODUCT_TYPE).title("Products").icon(BasketIcon),
           ]),
     }),
     visionTool(),
@@ -82,27 +82,45 @@ export default defineConfig({
   schema: {
     types: schemaTypes,
     // Layout and page documents come from the Nexus studio: editors fill them, never create them.
-    templates: (templates) => templates.filter((t) => !nexusTypeNames.has(t.schemaType)),
+    // Category types are the exception: their lists create documents with the category's schema.
+    templates: (templates) => templates.filter((t) => !isNexusOnly(t.schemaType)),
   },
 
   document: {
+    // The global "Create" menu leaves categories out: a category document is added from its list.
     newDocumentOptions: (options) => options.filter((o) => !nexusTypeNames.has(o.templateId)),
-    // Duplicating a layout or page document here would create a copy Nexus doesn't know about.
-    actions: (actions, { schemaType }) =>
-      nexusTypeNames.has(schemaType)
-        ? actions
-            .filter(({ action }) => action !== "duplicate")
-            .map((Action) => (Action.action === "delete" ? alsoInHeaderMenu(Action) : Action))
-        : actions,
+    // Duplicating a document Nexus exported would create a copy Nexus doesn't know about. One
+    // created here in a category can be duplicated: it's the studio's own.
+    // Pages (Nexus and studio) and layouts also get "Clear content", which empties their fields but keeps the
+    // document. Every type shows Delete in the header's "⋯" menu too.
+    actions: (actions, { schemaType, documentId }) => {
+      const resolved = nexusTypeNames.has(schemaType)
+        ? [
+            ...actions.filter(
+              ({ action }) =>
+                action !== "duplicate" ||
+                (categoryTypeNames.has(schemaType) && !isNexusDocumentId(documentId ?? undefined)),
+            ),
+            alsoInHeaderMenu(ClearContentAction),
+          ]
+        : schemaType === STUDIO_PAGE_TYPE
+          ? [...actions, alsoInHeaderMenu(ClearContentAction)]
+          : actions;
+      return resolved.map((Action) => (Action.action === "delete" ? alsoInHeaderMenu(Action) : Action));
+    },
   },
 });
+
+/** Nexus types editors can't create documents of: all but the category types. */
+const isNexusOnly = (type: string) => nexusTypeNames.has(type) && !categoryTypeNames.has(type);
 
 /**
  * One pane listing every document of the given Nexus types. Each type holds a single document
  * (a page has one layout), so listing documents instead of types gives a search bar and opens the
  * document in one click. Nexus creates these documents, so they get no create button.
  *
- * `createType` adds documents of one studio-owned type to the list, with a "New" button for it.
+ * `createType` adds a "New" button for one type: a studio-owned type (whose documents the list
+ * then shows too) or a category type already in `types`.
  * The list updates live; the header menu sorts by title or creation time.
  */
 function nexusDocumentList(
@@ -112,7 +130,7 @@ function nexusDocumentList(
   types: Set<string>,
   createType?: string,
 ) {
-  const listed = createType ? [...types, createType] : [...types];
+  const listed = [...new Set(createType ? [...types, createType] : types)];
   return S.documentList()
     .id(id)
     .title(title)
@@ -162,8 +180,8 @@ function nexusDocumentList(
       if (known) return editor(S).schemaType(known).documentId(id);
       const client = S.context.getClient({ apiVersion: "2025-02-19" });
       // Older URLs (and links built from them) put the type name where the document id goes:
-      // /structure/pages/page_blog_da4e69. Each type holds one document, so open that one.
-      if (types.has(id)) {
+      // /structure/pages/page_blog_da4e69. Each such type holds one document, so open that one.
+      if (types.has(id) && !categoryTypeNames.has(id)) {
         const docId = await client.fetch<string | null>(`*[_type == $type][0]._id`, { type: id });
         return docId
           ? editor(S).schemaType(id).documentId(docId.replace(/^drafts\./, ""))

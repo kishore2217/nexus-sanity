@@ -8,11 +8,55 @@ import {
 } from "./layouts.generated";
 import { createdLabel, subtitle } from "./preview";
 import { STUDIO_PAGE_TYPE, studioPageTypes } from "./studioPage";
-import { product, PRODUCT_TYPE } from "./product";
 
-export { docTypes, pageCategories, PRODUCT_TYPE, STUDIO_PAGE_TYPE };
+export { docTypes, pageCategories, STUDIO_PAGE_TYPE };
 
 type PreviewSelection = { title?: string; createdAt?: string };
+
+/** Page types the desk lists under a category of their own (e.g. PLP) rather than "Pages". */
+export const categoryTypeNames = new Set(pageCategories.map((category) => category.typeName));
+
+/** Nexus writes its documents with ids starting "nexus" (`nexusPage-…`). */
+export const isNexusDocumentId = (id?: string) =>
+  !!id && id.replace(/^drafts\./, "").startsWith("nexus");
+
+/**
+ * Category documents created in this studio (with the category's "New" button) share the schema
+ * Nexus exported for the category, but have no Nexus page behind them: the editor names them and
+ * sets their URL. On documents Nexus exported, both stay read-only, as Nexus owns them.
+ */
+function editableWhenStudioMade<F extends { name: string }>(field: F): F {
+  if (field.name === "title") {
+    return {
+      ...field,
+      readOnly: ({ document }: { document?: { _id?: string } }) => isNexusDocumentId(document?._id),
+      validation: (rule: { required: () => unknown }) => rule.required(),
+    };
+  }
+  if (field.name === "slug") {
+    return {
+      ...field,
+      readOnly: ({ document }: { document?: { _id?: string } }) => isNexusDocumentId(document?._id),
+      options: { source: "title", slugify: (input: string) => `/${slugify(input)}` },
+    };
+  }
+  // Nexus ids: nothing to show on a document Nexus never exported.
+  if (field.name === "metaData") {
+    return {
+      ...field,
+      hidden: ({ document }: { document?: { _id?: string } }) => !isNexusDocumentId(document?._id),
+    };
+  }
+  return field;
+}
+
+const slugify = (input: string) =>
+  input
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 96);
 
 /** Layout types list as "<layout>" with "Created <date, time>" under it. */
 const layoutTypesWithPreview = layoutTypes.map(
@@ -37,6 +81,9 @@ const pageTypesWithPreview = pageTypes.map(
   (type) =>
     ({
       ...type,
+      ...(categoryTypeNames.has(type.name) && {
+        fields: (type as { fields: { name: string }[] }).fields.map(editableWhenStudioMade),
+      }),
       preview: {
         select: { title: "title", createdAt: "_createdAt" },
         prepare: ({ title, createdAt }: PreviewSelection) => ({
@@ -48,12 +95,11 @@ const pageTypesWithPreview = pageTypes.map(
 );
 
 // One document type per Nexus layout and per Nexus page, generated before every dev, build and
-// deploy, plus the Page and Product types editors create in this studio (see ./studioPage, ./product).
+// deploy, plus the Page type editors create in this studio (see ./studioPage).
 export const schemaTypes = [
   ...layoutTypesWithPreview,
   ...pageTypesWithPreview,
   ...studioPageTypes,
-  product,
 ];
 
 /** Names of the generated layout types, for the desk structure. */
@@ -62,8 +108,9 @@ export const layoutTypeNames = new Set(layoutTypes.map((type) => type.name));
 /** Names of the generated page types (category types included), for the desk structure. */
 export const pageTypeNames = new Set(pageTypes.map((type) => type.name));
 
-/** Page types the desk lists under a category of their own (e.g. PLP) rather than "Pages". */
-export const categoryTypeNames = new Set(pageCategories.map((category) => category.typeName));
-
-/** Every type Nexus owns: editors fill these documents, never create or duplicate them. */
+/**
+ * Every type Nexus owns: editors fill these documents, never create or duplicate them. Category
+ * types are the exception: editors add documents to a category from its list (see
+ * `categoryTypeNames`).
+ */
 export const nexusTypeNames = new Set([...layoutTypeNames, ...pageTypeNames]);
