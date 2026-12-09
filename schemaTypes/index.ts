@@ -40,15 +40,17 @@ function editableWhenStudioMade<F extends { name: string }>(field: F): F {
       options: { source: "title", slugify: (input: string) => `/${slugify(input)}` },
     };
   }
-  // Nexus ids: nothing to show on a document Nexus never exported.
-  if (field.name === "metaData") {
-    return {
-      ...field,
-      hidden: ({ document }: { document?: { _id?: string } }) => !isNexusDocumentId(document?._id),
-    };
-  }
   return field;
 }
+
+/**
+ * Nexus metadata (layout, version and page ids) is for the Nexus sync and the frontend, not for
+ * editors: the field stays in the schema, so its data is kept, but the form doesn't show it.
+ */
+const withHiddenMetaData = <F extends { name: string }>(fields: F[]): F[] =>
+  fields.map((field) => (field.name === "metaData" ? { ...field, hidden: true } : field));
+
+type Fields = { fields: { name: string; type: string }[] };
 
 const slugify = (input: string) =>
   input
@@ -63,6 +65,7 @@ const layoutTypesWithPreview = layoutTypes.map(
   (type) =>
     ({
       ...type,
+      fields: withHiddenMetaData((type as Fields).fields),
       preview: {
         select: { title: "title", createdAt: "_createdAt" },
         prepare: ({ title, createdAt }: PreviewSelection) => ({
@@ -81,9 +84,11 @@ const pageTypesWithPreview = pageTypes.map(
   (type) =>
     ({
       ...type,
-      ...(categoryTypeNames.has(type.name) && {
-        fields: (type as { fields: { name: string }[] }).fields.map(editableWhenStudioMade),
-      }),
+      fields: withHiddenMetaData(
+        categoryTypeNames.has(type.name)
+          ? (type as Fields).fields.map(editableWhenStudioMade)
+          : (type as Fields).fields,
+      ),
       preview: {
         select: { title: "title", createdAt: "_createdAt" },
         prepare: ({ title, createdAt }: PreviewSelection) => ({
