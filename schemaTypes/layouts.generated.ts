@@ -381,10 +381,358 @@ export const layoutTypes = [
         ]
       }
     ]
+  },
+  {
+    "name": "layout_test_ren_layout_85cfb9",
+    "title": "test ren layout",
+    "type": "document",
+    "fields": [
+      {
+        "name": "title",
+        "title": "Title",
+        "type": "string",
+        "readOnly": true
+      },
+      {
+        "name": "slug",
+        "title": "Layout id",
+        "type": "slug",
+        "readOnly": true,
+        "hidden": true
+      },
+      {
+        "name": "metaData",
+        "title": "Nexus metadata",
+        "type": "object",
+        "readOnly": true,
+        "options": {
+          "collapsible": true,
+          "collapsed": true
+        },
+        "fields": [
+          {
+            "name": "layoutId",
+            "title": "Layout id",
+            "type": "string",
+            "readOnly": true
+          },
+          {
+            "name": "layoutVersionId",
+            "title": "Layout version id",
+            "type": "string",
+            "readOnly": true
+          }
+        ]
+      }
+    ]
   }
 ] as SchemaTypeDefinition[]
 
 export const pageTypes = [
+  {
+    "name": "page_home_4ae3f1",
+    "title": "Home",
+    "type": "document",
+    "fields": [
+      {
+        "name": "title",
+        "title": "Title",
+        "type": "string",
+        "readOnly": true
+      },
+      {
+        "name": "slug",
+        "title": "Page URL",
+        "type": "slug",
+        "readOnly": true
+      },
+      {
+        "name": "metaData",
+        "title": "Nexus metadata",
+        "type": "object",
+        "readOnly": true,
+        "options": {
+          "collapsible": true,
+          "collapsed": true
+        },
+        "fields": [
+          {
+            "name": "layoutId",
+            "title": "Layout id",
+            "type": "string",
+            "readOnly": true
+          },
+          {
+            "name": "layoutVersionId",
+            "title": "Layout version id",
+            "type": "string",
+            "readOnly": true
+          },
+          {
+            "name": "streakPageId",
+            "title": "Streak page id",
+            "type": "string",
+            "readOnly": true
+          },
+          {
+            "name": "renderId",
+            "title": "Render id",
+            "type": "string",
+            "readOnly": true
+          }
+        ]
+      },
+      {
+        "name": "testRenLayout",
+        "title": "test ren layout (v1)",
+        "type": "object",
+        "options": {
+          "collapsible": true,
+          "collapsed": false
+        },
+        "fields": [
+          {
+            "name": "aetherNav",
+            "title": "Aether Nav",
+            "type": "object",
+            "options": {
+              "collapsible": true,
+              "collapsed": false
+            },
+            "fields": [
+              {
+                "name": "brandName",
+                "title": "Brand Name",
+                "type": "string"
+              },
+              {
+                "name": "link1",
+                "title": "Nav Link 1",
+                "type": "string"
+              },
+              {
+                "name": "link1Href",
+                "title": "Link 1 URL",
+                "type": "url"
+              },
+              {
+                "name": "link2",
+                "title": "Nav Link 2",
+                "type": "string"
+              },
+              {
+                "name": "link2Href",
+                "title": "Link 2 URL",
+                "type": "url"
+              },
+              {
+                "name": "link3",
+                "title": "Nav Link 3",
+                "type": "string"
+              },
+              {
+                "name": "link3Href",
+                "title": "Link 3 URL",
+                "type": "url"
+              },
+              {
+                "name": "link4",
+                "title": "Nav Link 4",
+                "type": "string"
+              },
+              {
+                "name": "link4Href",
+                "title": "Link 4 URL",
+                "type": "url"
+              },
+              {
+                "name": "ctaLabel",
+                "title": "CTA Button Text",
+                "type": "string"
+              }
+            ]
+          },
+          {
+            "name": "aetherHero",
+            "title": "Aether Hero",
+            "type": "object",
+            "options": {
+              "collapsible": true,
+              "collapsed": false
+            },
+            "fields": [
+              {
+                "name": "videoSrc",
+                "title": "Background Video URL (.mp4)",
+                "type": "url"
+              },
+              {
+                "name": "eyebrow",
+                "title": "Eyebrow Text",
+                "type": "string"
+              },
+              {
+                "name": "headlinePart1",
+                "title": "Headline (solid)",
+                "type": "string"
+              },
+              {
+                "name": "headlinePart2",
+                "title": "Headline (outline)",
+                "type": "string"
+              },
+              {
+                "name": "subtitle",
+                "title": "Subtitle",
+                "type": "string"
+              },
+              {
+                "name": "btnLabel",
+                "title": "Button Label",
+                "type": "string"
+              }
+            ]
+          },
+          {
+            "name": "aetherFooter",
+            "title": "Aether Footer",
+            "type": "object",
+            "options": {
+              "collapsible": true,
+              "collapsed": false
+            },
+            "fields": [
+              {
+                "name": "brand",
+                "title": "Brand Name",
+                "type": "string"
+              },
+              {
+                "name": "tagline",
+                "title": "Tagline",
+                "type": "text"
+              },
+              {
+                "name": "hqText",
+                "title": "HQ Location",
+                "type": "text"
+              },
+              {
+                "name": "c1l1",
+                "title": "Col 1 Link 1",
+                "type": "string"
+              },
+              {
+                "name": "c1l1Href",
+                "title": "Col 1 Link 1 URL",
+                "type": "url"
+              },
+              {
+                "name": "c1l2",
+                "title": "Col 1 Link 2",
+                "type": "string"
+              },
+              {
+                "name": "c1l2Href",
+                "title": "Col 1 Link 2 URL",
+                "type": "url"
+              },
+              {
+                "name": "c1l3",
+                "title": "Col 1 Link 3",
+                "type": "string"
+              },
+              {
+                "name": "c1l3Href",
+                "title": "Col 1 Link 3 URL",
+                "type": "url"
+              },
+              {
+                "name": "c2l1",
+                "title": "Col 2 Link 1",
+                "type": "string"
+              },
+              {
+                "name": "c2l1Href",
+                "title": "Col 2 Link 1 URL",
+                "type": "url"
+              },
+              {
+                "name": "c2l2",
+                "title": "Col 2 Link 2",
+                "type": "string"
+              },
+              {
+                "name": "c2l2Href",
+                "title": "Col 2 Link 2 URL",
+                "type": "url"
+              },
+              {
+                "name": "c2l3",
+                "title": "Col 2 Link 3",
+                "type": "string"
+              },
+              {
+                "name": "c2l3Href",
+                "title": "Col 2 Link 3 URL",
+                "type": "url"
+              },
+              {
+                "name": "c2l4",
+                "title": "Col 2 Link 4",
+                "type": "string"
+              },
+              {
+                "name": "c2l4Href",
+                "title": "Col 2 Link 4 URL",
+                "type": "url"
+              },
+              {
+                "name": "c3l1",
+                "title": "Col 3 Link 1",
+                "type": "string"
+              },
+              {
+                "name": "c3l1Href",
+                "title": "Col 3 Link 1 URL",
+                "type": "url"
+              },
+              {
+                "name": "c3l2",
+                "title": "Col 3 Link 2",
+                "type": "string"
+              },
+              {
+                "name": "c3l2Href",
+                "title": "Col 3 Link 2 URL",
+                "type": "url"
+              },
+              {
+                "name": "c3l3",
+                "title": "Col 3 Link 3",
+                "type": "string"
+              },
+              {
+                "name": "c3l3Href",
+                "title": "Col 3 Link 3 URL",
+                "type": "url"
+              },
+              {
+                "name": "copyright",
+                "title": "Copyright",
+                "type": "string"
+              },
+              {
+                "name": "legal",
+                "title": "Legal Link Text",
+                "type": "string"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
   {
     "name": "page_home_69e55a",
     "title": "Home",
@@ -3264,6 +3612,7 @@ export const pageTypes = [
 
 /** Per page type: its layout and widgets, shown under the page in document lists. */
 export const pageSubtitles: Record<string, string> = {
+  "page_home_4ae3f1": "test ren layout (v1) · Aether Nav, Aether Hero, Aether Footer",
   "page_home_69e55a": "TEST STORE LAYOUT (v1) · Test",
   "page_homes_fbcb0a": "Test layout (v1) · Test Widget",
   "page_test_home_929cdf": "TEST STORE LAYOUT (v1) · Test",
@@ -3284,6 +3633,8 @@ export const docTypes: Record<string, string> = {
   "nexusLayout-947586d6-2713-42a3-945b-871e9884a481": "layout_test_store_layout_947586",
   "nexusLayout-63017f07-7312-49d7-a09e-d2cd089795c2": "layout_test_layout_63017f",
   "nexusLayout-9090c42c-9ace-4595-beef-3a7d2c887cd4": "layout_home_layout_9090c4",
+  "nexusLayout-85cfb945-fbf7-4d34-bcca-8bf8bf234665": "layout_test_ren_layout_85cfb9",
+  "nexusPage-4ae3f14f-3e8c-4566-bb4f-273add368257": "page_home_4ae3f1",
   "nexusPage-69e55a91-6971-412d-8126-2a53ab5bf8e2": "page_home_69e55a",
   "nexusPage-fbcb0a26-3a3c-4466-84cd-5ed6d9df1cdc": "page_homes_fbcb0a",
   "nexusPage-929cdf7f-ff95-4ad8-a66f-439eb4b870a0": "page_test_home_929cdf",
@@ -3303,5 +3654,6 @@ export const docTypes: Record<string, string> = {
 export const layoutIds: Record<string, string> = {
   "layout_test_store_layout_947586": "947586d6-2713-42a3-945b-871e9884a481",
   "layout_test_layout_63017f": "63017f07-7312-49d7-a09e-d2cd089795c2",
-  "layout_home_layout_9090c4": "9090c42c-9ace-4595-beef-3a7d2c887cd4"
+  "layout_home_layout_9090c4": "9090c42c-9ace-4595-beef-3a7d2c887cd4",
+  "layout_test_ren_layout_85cfb9": "85cfb945-fbf7-4d34-bcca-8bf8bf234665"
 }
