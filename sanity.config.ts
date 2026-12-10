@@ -4,7 +4,9 @@ import { ThLargeIcon } from "@sanity/icons/ThLarge";
 import { EditIcon } from "@sanity/icons/Edit";
 import { FolderIcon } from "@sanity/icons/Folder";
 import { TrashIcon } from "@sanity/icons/Trash";
+import { Card, Text } from "@sanity/ui";
 import { visionTool } from "@sanity/vision";
+import { createElement } from "react";
 import { defineConfig, type DocumentActionComponent } from "sanity";
 import { structureTool, type StructureBuilder } from "sanity/structure";
 import {
@@ -199,10 +201,34 @@ function nexusDocumentList(
         if (createType && !id.startsWith("nexus")) {
           return editor(S).schemaType(createType).documentId(id);
         }
-        throw new Error(`Document "${id}" not found. It may have been deleted in Nexus.`);
+        // A pane, not an error: an error here replaces the whole desk, so a stale link (e.g. to a
+        // page deleted in Nexus) would lock the editor out until they edit the URL by hand.
+        return notFound(S, id);
       }
       return editor(S).schemaType(type).documentId(id);
     });
+}
+
+/** Shown in place of a document that no longer exists. */
+function notFound(S: StructureBuilder, id: string) {
+  return S.component(() =>
+    createElement(
+      Card,
+      { padding: 4 },
+      createElement(
+        "div",
+        { style: { display: "grid", gap: 12 } },
+        createElement(Text, { weight: "semibold" }, "Document not found"),
+        createElement(
+          Text,
+          { muted: true, size: 1 },
+          `"${id}" may have been deleted in Nexus. Pick another document from the list.`,
+        ),
+      ),
+    ),
+  )
+    .id("not-found")
+    .title("Not found");
 }
 
 /** A page or layout editor: the form only. */
