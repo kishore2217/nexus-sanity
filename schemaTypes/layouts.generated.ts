@@ -3024,7 +3024,8 @@ export const docTypes: Record<string, string> = {
   "nexusLayout-9090c42c-9ace-4595-beef-3a7d2c887cd4": "layout_home_layout_9090c4",
   "nexusPage-20355383-f828-4779-86e4-b6dec8fe40a4": "pages",
   "nexusPage-54b120a5-059c-44f4-8500-1af332dc1b4c": "pages",
-  "nexusPage-ef3d9fdc-0718-4f58-9f54-986cd28f6f2c": "pages"
+  "nexusPage-ef3d9fdc-0718-4f58-9f54-986cd28f6f2c": "pages",
+  "nexusPage-44ebb241-9db7-43b4-8742-287fe9a6cc96": "pages"
 }
 
 /** Nexus page categories (not the default "Pages"): one desk list each, e.g. PLP. */
