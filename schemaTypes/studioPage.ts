@@ -25,6 +25,8 @@ const LAYOUT_DOC_FIELDS = new Set(["title", "slug", NEXUS_LAYOUT_ID_FIELD]);
 type GeneratedType = {
   name: string;
   title?: string;
+  /** One tab per widget; each widget field names its tab in `group`. */
+  groups?: { name: string; title?: string }[];
   fields?: { name: string; hidden?: boolean }[];
 };
 
@@ -41,6 +43,8 @@ const layoutContentTypes = (layoutTypes as unknown as GeneratedType[])
     title: layout.title ?? layout.name,
     type: "object",
     options: { nexusLayoutId: layoutIds[layout.name] },
+    // The layout's widget tabs, as on the layout itself.
+    groups: layout.groups ?? [],
     widgets: (layout.fields ?? []).filter((field) => !LAYOUT_DOC_FIELDS.has(field.name)),
     // The attached layout shows by name in the page's Layout field.
     preview: { prepare: () => ({ title: layout.title ?? layout.name, subtitle: "Layout" }) },

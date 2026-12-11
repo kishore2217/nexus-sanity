@@ -250,6 +250,21 @@ function toWidgetFields(widgets: StoredWidget[] | undefined, where: string, ctx:
   });
 }
 
+type Groupable = { name: string; title?: string; hidden?: boolean };
+
+/**
+ * One tab (field group) per visible field, e.g. a widget, so the form shows "All fields | SEO |
+ * Hero Banner | …" and an editor can open one at a time. Hidden fields get no tab; Sanity adds
+ * "All fields" itself. The fields come back with their `group` set.
+ */
+function withGroups<F extends Groupable>(fields: F[]) {
+  const visible = fields.filter((field) => !field.hidden);
+  return {
+    groups: visible.map((field) => ({ name: field.name, title: field.title ?? field.name })),
+    fields: fields.map((field) => (field.hidden ? field : { ...field, group: field.name })),
+  };
+}
+
 /** One read-only id inside `metaData`. */
 const metaId = (name: string, title: string) => ({ name, title, type: "string", readOnly: true });
 
@@ -275,43 +290,57 @@ function metaDataField(kind: "layout" | "page") {
   };
 }
 
+/** Layout → one object field per widget, one tab per widget. */
 function toDocumentType(layout: StoredLayout, ctx: FieldContext) {
+  const widgets = withGroups(toWidgetFields(layout.widgets, layout.typeName, ctx));
   return {
     name: layout.typeName,
     title: layout.title ?? layout.typeName,
     type: "document",
+    groups: widgets.groups,
     fields: [
       { name: "title", title: "Title", type: "string", readOnly: true },
       { name: "slug", title: "Layout id", type: "slug", readOnly: true, hidden: true },
       metaDataField("layout"),
-      ...toWidgetFields(layout.widgets, layout.typeName, ctx),
+      ...widgets.fields,
     ],
   };
 }
 
-/** Page → one object field per layout → one object field per widget. */
+/**
+ * Page → one object field per layout → one object field per widget. The page has one tab per
+ * layout, and each layout one tab per widget.
+ */
 function toPageDocumentType(page: StoredPage, ctx: FieldContext) {
-  const layouts = validNamed(page.layouts, (l) => l.fieldName, `layout in ${page.typeName}`)
-    .map((layout) => ({
-      layout,
-      widgets: toWidgetFields(layout.widgets, `${page.typeName} › ${layout.fieldName}`, ctx),
-    }))
-    .filter(({ widgets }) => widgets.length > 0);
+  const layouts = withGroups(
+    validNamed(page.layouts, (l) => l.fieldName, `layout in ${page.typeName}`)
+      .map((layout) => ({
+        layout,
+        widgets: toWidgetFields(layout.widgets, `${page.typeName} › ${layout.fieldName}`, ctx),
+      }))
+      .filter(({ widgets }) => widgets.length > 0)
+      .map(({ layout, widgets }) => {
+        const grouped = withGroups(widgets);
+        return {
+          name: layout.fieldName,
+          title: layoutLabel(layout),
+          type: "object",
+          options: { collapsible: true, collapsed: false },
+          groups: grouped.groups,
+          fields: grouped.fields,
+        };
+      }),
+  );
   return {
     name: page.typeName,
     title: page.title ?? page.typeName,
     type: "document",
+    groups: layouts.groups,
     fields: [
       { name: "title", title: "Title", type: "string", readOnly: true },
       { name: "slug", title: "Page URL", type: "slug", readOnly: true },
       metaDataField("page"),
-      ...layouts.map(({ layout, widgets }) => ({
-        name: layout.fieldName,
-        title: layoutLabel(layout),
-        type: "object",
-        options: { collapsible: true, collapsed: false },
-        fields: widgets,
-      })),
+      ...layouts.fields,
     ],
   };
 }

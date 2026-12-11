@@ -6,6 +6,72 @@ export const layoutTypes = [
     "name": "layout_home_layout_042d5c",
     "title": "Home Layout",
     "type": "document",
+    "groups": [
+      {
+        "name": "topbar",
+        "title": "Topbar"
+      },
+      {
+        "name": "header",
+        "title": "Header"
+      },
+      {
+        "name": "herobanner",
+        "title": "Herobanner"
+      },
+      {
+        "name": "highlights",
+        "title": "Highlights"
+      },
+      {
+        "name": "clientList",
+        "title": "Client List"
+      },
+      {
+        "name": "shopByCategory",
+        "title": "Shop By Category"
+      },
+      {
+        "name": "whyUs",
+        "title": "Why Us"
+      },
+      {
+        "name": "certifiedSafety",
+        "title": "Certified Safety"
+      },
+      {
+        "name": "packagingBusiness",
+        "title": "Packaging Business"
+      },
+      {
+        "name": "customPrinting",
+        "title": "Custom Printing"
+      },
+      {
+        "name": "howOrder",
+        "title": "How Order"
+      },
+      {
+        "name": "ecoProducts",
+        "title": "Eco Products"
+      },
+      {
+        "name": "customerReviews",
+        "title": "Customer Reviews"
+      },
+      {
+        "name": "newsInsights",
+        "title": "News Insights"
+      },
+      {
+        "name": "faqBrief",
+        "title": "Faq Brief"
+      },
+      {
+        "name": "seoSection",
+        "title": "Seo Section"
+      }
+    ],
     "fields": [
       {
         "name": "title",
@@ -163,7 +229,8 @@ export const layoutTypes = [
             "description": "JSON",
             "rows": 6
           }
-        ]
+        ],
+        "group": "topbar"
       },
       {
         "name": "header",
@@ -362,7 +429,8 @@ export const layoutTypes = [
             "description": "JSON",
             "rows": 6
           }
-        ]
+        ],
+        "group": "header"
       },
       {
         "name": "herobanner",
@@ -387,7 +455,8 @@ export const layoutTypes = [
             "description": "JSON",
             "rows": 6
           }
-        ]
+        ],
+        "group": "herobanner"
       },
       {
         "name": "highlights",
@@ -410,7 +479,8 @@ export const layoutTypes = [
             "description": "JSON",
             "rows": 6
           }
-        ]
+        ],
+        "group": "highlights"
       },
       {
         "name": "clientList",
@@ -461,7 +531,8 @@ export const layoutTypes = [
               }
             ]
           }
-        ]
+        ],
+        "group": "clientList"
       },
       {
         "name": "shopByCategory",
@@ -542,7 +613,8 @@ export const layoutTypes = [
               }
             ]
           }
-        ]
+        ],
+        "group": "shopByCategory"
       },
       {
         "name": "whyUs",
@@ -648,7 +720,8 @@ export const layoutTypes = [
             "description": "JSON",
             "rows": 6
           }
-        ]
+        ],
+        "group": "whyUs"
       },
       {
         "name": "certifiedSafety",
@@ -744,7 +817,8 @@ export const layoutTypes = [
               }
             ]
           }
-        ]
+        ],
+        "group": "certifiedSafety"
       },
       {
         "name": "packagingBusiness",
@@ -818,7 +892,8 @@ export const layoutTypes = [
               }
             ]
           }
-        ]
+        ],
+        "group": "packagingBusiness"
       },
       {
         "name": "customPrinting",
@@ -913,7 +988,8 @@ export const layoutTypes = [
               }
             ]
           }
-        ]
+        ],
+        "group": "customPrinting"
       },
       {
         "name": "howOrder",
@@ -989,7 +1065,8 @@ export const layoutTypes = [
               }
             ]
           }
-        ]
+        ],
+        "group": "howOrder"
       },
       {
         "name": "ecoProducts",
@@ -1084,7 +1161,8 @@ export const layoutTypes = [
               }
             ]
           }
-        ]
+        ],
+        "group": "ecoProducts"
       },
       {
         "name": "customerReviews",
@@ -1154,7 +1232,8 @@ export const layoutTypes = [
               }
             ]
           }
-        ]
+        ],
+        "group": "customerReviews"
       },
       {
         "name": "newsInsights",
@@ -1250,7 +1329,8 @@ export const layoutTypes = [
               }
             ]
           }
-        ]
+        ],
+        "group": "newsInsights"
       },
       {
         "name": "faqBrief",
@@ -1316,7 +1396,8 @@ export const layoutTypes = [
               }
             ]
           }
-        ]
+        ],
+        "group": "faqBrief"
       },
       {
         "name": "seoSection",
@@ -1349,7 +1430,8 @@ export const layoutTypes = [
             "title": "Read less label",
             "type": "string"
           }
-        ]
+        ],
+        "group": "seoSection"
       }
     ]
   },
@@ -1357,6 +1439,20 @@ export const layoutTypes = [
     "name": "layout_home_layout_9090c4",
     "title": "home layout",
     "type": "document",
+    "groups": [
+      {
+        "name": "aetherNav",
+        "title": "Aether Nav"
+      },
+      {
+        "name": "aetherHero",
+        "title": "Aether Hero"
+      },
+      {
+        "name": "aetherFooter",
+        "title": "Aether Footer"
+      }
+    ],
     "fields": [
       {
         "name": "title",
@@ -1454,7 +1550,8 @@ export const layoutTypes = [
             "title": "CTA Button Text",
             "type": "string"
           }
-        ]
+        ],
+        "group": "aetherNav"
       },
       {
         "name": "aetherHero",
@@ -1495,7 +1592,8 @@ export const layoutTypes = [
             "title": "Button Label",
             "type": "string"
           }
-        ]
+        ],
+        "group": "aetherHero"
       },
       {
         "name": "aetherFooter",
@@ -1631,7 +1729,8 @@ export const layoutTypes = [
             "title": "Legal Link Text",
             "type": "string"
           }
-        ]
+        ],
+        "group": "aetherFooter"
       }
     ]
   }
@@ -1642,6 +1741,12 @@ export const pageTypes = [
     "name": "pages",
     "title": "Pages",
     "type": "document",
+    "groups": [
+      {
+        "name": "homeLayout",
+        "title": "Home Layout"
+      }
+    ],
     "fields": [
       {
         "name": "title",
@@ -1699,6 +1804,72 @@ export const pageTypes = [
           "collapsible": true,
           "collapsed": false
         },
+        "groups": [
+          {
+            "name": "topbar",
+            "title": "Topbar"
+          },
+          {
+            "name": "header",
+            "title": "Header"
+          },
+          {
+            "name": "herobanner",
+            "title": "Herobanner"
+          },
+          {
+            "name": "highlights",
+            "title": "Highlights"
+          },
+          {
+            "name": "clientList",
+            "title": "Client List"
+          },
+          {
+            "name": "shopByCategory",
+            "title": "Shop By Category"
+          },
+          {
+            "name": "whyUs",
+            "title": "Why Us"
+          },
+          {
+            "name": "certifiedSafety",
+            "title": "Certified Safety"
+          },
+          {
+            "name": "packagingBusiness",
+            "title": "Packaging Business"
+          },
+          {
+            "name": "customPrinting",
+            "title": "Custom Printing"
+          },
+          {
+            "name": "howOrder",
+            "title": "How Order"
+          },
+          {
+            "name": "ecoProducts",
+            "title": "Eco Products"
+          },
+          {
+            "name": "customerReviews",
+            "title": "Customer Reviews"
+          },
+          {
+            "name": "newsInsights",
+            "title": "News Insights"
+          },
+          {
+            "name": "faqBrief",
+            "title": "Faq Brief"
+          },
+          {
+            "name": "seoSection",
+            "title": "Seo Section"
+          }
+        ],
         "fields": [
           {
             "name": "sitechrome",
@@ -1819,7 +1990,8 @@ export const pageTypes = [
                 "description": "JSON",
                 "rows": 6
               }
-            ]
+            ],
+            "group": "topbar"
           },
           {
             "name": "header",
@@ -2018,7 +2190,8 @@ export const pageTypes = [
                 "description": "JSON",
                 "rows": 6
               }
-            ]
+            ],
+            "group": "header"
           },
           {
             "name": "herobanner",
@@ -2043,7 +2216,8 @@ export const pageTypes = [
                 "description": "JSON",
                 "rows": 6
               }
-            ]
+            ],
+            "group": "herobanner"
           },
           {
             "name": "highlights",
@@ -2066,7 +2240,8 @@ export const pageTypes = [
                 "description": "JSON",
                 "rows": 6
               }
-            ]
+            ],
+            "group": "highlights"
           },
           {
             "name": "clientList",
@@ -2117,7 +2292,8 @@ export const pageTypes = [
                   }
                 ]
               }
-            ]
+            ],
+            "group": "clientList"
           },
           {
             "name": "shopByCategory",
@@ -2198,7 +2374,8 @@ export const pageTypes = [
                   }
                 ]
               }
-            ]
+            ],
+            "group": "shopByCategory"
           },
           {
             "name": "whyUs",
@@ -2304,7 +2481,8 @@ export const pageTypes = [
                 "description": "JSON",
                 "rows": 6
               }
-            ]
+            ],
+            "group": "whyUs"
           },
           {
             "name": "certifiedSafety",
@@ -2400,7 +2578,8 @@ export const pageTypes = [
                   }
                 ]
               }
-            ]
+            ],
+            "group": "certifiedSafety"
           },
           {
             "name": "packagingBusiness",
@@ -2474,7 +2653,8 @@ export const pageTypes = [
                   }
                 ]
               }
-            ]
+            ],
+            "group": "packagingBusiness"
           },
           {
             "name": "customPrinting",
@@ -2569,7 +2749,8 @@ export const pageTypes = [
                   }
                 ]
               }
-            ]
+            ],
+            "group": "customPrinting"
           },
           {
             "name": "howOrder",
@@ -2645,7 +2826,8 @@ export const pageTypes = [
                   }
                 ]
               }
-            ]
+            ],
+            "group": "howOrder"
           },
           {
             "name": "ecoProducts",
@@ -2740,7 +2922,8 @@ export const pageTypes = [
                   }
                 ]
               }
-            ]
+            ],
+            "group": "ecoProducts"
           },
           {
             "name": "customerReviews",
@@ -2810,7 +2993,8 @@ export const pageTypes = [
                   }
                 ]
               }
-            ]
+            ],
+            "group": "customerReviews"
           },
           {
             "name": "newsInsights",
@@ -2906,7 +3090,8 @@ export const pageTypes = [
                   }
                 ]
               }
-            ]
+            ],
+            "group": "newsInsights"
           },
           {
             "name": "faqBrief",
@@ -2972,7 +3157,8 @@ export const pageTypes = [
                   }
                 ]
               }
-            ]
+            ],
+            "group": "faqBrief"
           },
           {
             "name": "seoSection",
@@ -3005,9 +3191,11 @@ export const pageTypes = [
                 "title": "Read less label",
                 "type": "string"
               }
-            ]
+            ],
+            "group": "seoSection"
           }
-        ]
+        ],
+        "group": "homeLayout"
       }
     ]
   }
@@ -3024,7 +3212,8 @@ export const docTypes: Record<string, string> = {
   "nexusLayout-9090c42c-9ace-4595-beef-3a7d2c887cd4": "layout_home_layout_9090c4",
   "nexusPage-20355383-f828-4779-86e4-b6dec8fe40a4": "pages",
   "nexusPage-54b120a5-059c-44f4-8500-1af332dc1b4c": "pages",
-  "nexusPage-ef3d9fdc-0718-4f58-9f54-986cd28f6f2c": "pages"
+  "nexusPage-ef3d9fdc-0718-4f58-9f54-986cd28f6f2c": "pages",
+  "nexusPage-44ebb241-9db7-43b4-8742-287fe9a6cc96": "pages"
 }
 
 /** Nexus page categories (not the default "Pages"): one desk list each, e.g. PLP. */
