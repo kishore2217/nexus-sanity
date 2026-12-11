@@ -227,17 +227,27 @@ function toFields(fields: StoredField[] | undefined, where: string, ctx: FieldCo
     .filter((field): field is GeneratedField => field !== null);
 }
 
-/** One object field per widget. An object needs a field: widgets without props are skipped. */
+/**
+ * Stands in for the fields of a widget without props (e.g. Sitechrome): Sanity objects need at
+ * least one field, and the Nexus sync still writes the widget (as `{}`), so it must be declared.
+ */
+const NO_PROPS_FIELD = { name: "noProps", title: "No props", type: "string", hidden: true };
+
+/**
+ * One object field per widget. A widget without props is declared, hidden, with a placeholder
+ * field: the sync writes it as `{}`, which the Studio would otherwise flag as an unknown field.
+ */
 function toWidgetFields(widgets: StoredWidget[] | undefined, where: string, ctx: FieldContext) {
-  return validNamed(widgets, (w) => w.fieldName, `widget in ${where}`)
-    .map((widget) => ({
+  return validNamed(widgets, (w) => w.fieldName, `widget in ${where}`).map((widget) => {
+    const fields = toFields(widget.fields, `${where} › ${widget.fieldName}`, ctx);
+    return {
       name: widget.fieldName,
       title: widget.title ?? widget.fieldName,
       type: "object",
       options: { collapsible: true, collapsed: false },
-      fields: toFields(widget.fields, `${where} › ${widget.fieldName}`, ctx),
-    }))
-    .filter((widget) => widget.fields.length > 0);
+      ...(fields.length > 0 ? { fields } : { fields: [NO_PROPS_FIELD], hidden: true }),
+    };
+  });
 }
 
 /** One read-only id inside `metaData`. */

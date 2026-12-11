@@ -23,6 +23,7 @@ import {
 import { openBulkDelete } from "./components/BulkDelete";
 import { ClearContentAction } from "./components/ClearContentAction";
 import { StudioLayout } from "./components/StudioLayout";
+import { UrlImagePreviewInput } from "./components/UrlImagePreview";
 
 export default defineConfig({
   name: "default",
@@ -34,6 +35,9 @@ export default defineConfig({
   // Offers a reload once CI deploys a new build (e.g. a new page or layout type from Nexus), and
   // hosts the lists' "Select & delete" dialog.
   studio: { components: { layout: StudioLayout } },
+
+  // Image links (url fields) show a thumbnail under the input.
+  form: { components: { input: UrlImagePreviewInput } },
 
   plugins: [
     structureTool({

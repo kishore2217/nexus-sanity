@@ -1,6 +1,7 @@
 import { DocumentIcon } from "@sanity/icons/Document";
 import { defineArrayMember, defineField, defineType, type SchemaTypeDefinition } from "sanity";
 import { LayoutPickerInput, MAX_LAYOUTS, NEXUS_LAYOUT_ID_FIELD } from "../components/LayoutPicker";
+import { withRelativeUrls } from "./fields";
 import { layoutIds, layoutTypes } from "./layouts.generated";
 import { createdLabel, subtitle } from "./preview";
 
@@ -21,7 +22,11 @@ const PREVIEW_LAYOUTS = 3;
 /** Fields every generated layout document has; on a page they're the page's own. */
 const LAYOUT_DOC_FIELDS = new Set(["title", "slug", NEXUS_LAYOUT_ID_FIELD]);
 
-type GeneratedType = { name: string; title?: string; fields?: { name: string }[] };
+type GeneratedType = {
+  name: string;
+  title?: string;
+  fields?: { name: string; hidden?: boolean }[];
+};
 
 /**
  * One object type per Nexus layout, with the layout's widgets as its fields: the choices for a
@@ -40,7 +45,8 @@ const layoutContentTypes = (layoutTypes as unknown as GeneratedType[])
     // The attached layout shows by name in the page's Layout field.
     preview: { prepare: () => ({ title: layout.title ?? layout.name, subtitle: "Layout" }) },
   }))
-  .filter((type) => type.widgets.length > 0)
+  // Widgets without props are generated hidden: they give an editor nothing to fill in.
+  .filter((type) => type.widgets.some((widget) => !widget.hidden))
   .map(({ widgets, ...type }) => ({
     ...type,
     fields: [
@@ -51,7 +57,7 @@ const layoutContentTypes = (layoutTypes as unknown as GeneratedType[])
         readOnly: true,
         hidden: true,
       },
-      ...widgets,
+      ...withRelativeUrls(widgets as unknown as { name: string; type: string }[]),
     ],
   }));
 

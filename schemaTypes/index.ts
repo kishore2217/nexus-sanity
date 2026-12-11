@@ -6,6 +6,7 @@ import {
   pageSubtitles,
   pageTypes,
 } from "./layouts.generated";
+import { withRelativeUrls } from "./fields";
 import { createdLabel, subtitle } from "./preview";
 import { STUDIO_PAGE_TYPE, studioPageTypes } from "./studioPage";
 
@@ -65,7 +66,7 @@ const layoutTypesWithPreview = layoutTypes.map(
   (type) =>
     ({
       ...type,
-      fields: withHiddenMetaData((type as Fields).fields),
+      fields: withRelativeUrls(withHiddenMetaData((type as Fields).fields)),
       preview: {
         select: { title: "title", createdAt: "_createdAt" },
         prepare: ({ title, createdAt }: PreviewSelection) => ({
@@ -84,10 +85,12 @@ const pageTypesWithPreview = pageTypes.map(
   (type) =>
     ({
       ...type,
-      fields: withHiddenMetaData(
-        categoryTypeNames.has(type.name)
-          ? (type as Fields).fields.map(editableWhenStudioMade)
-          : (type as Fields).fields,
+      fields: withRelativeUrls(
+        withHiddenMetaData(
+          categoryTypeNames.has(type.name)
+            ? (type as Fields).fields.map(editableWhenStudioMade)
+            : (type as Fields).fields,
+        ),
       ),
       preview: {
         select: { title: "title", createdAt: "_createdAt" },

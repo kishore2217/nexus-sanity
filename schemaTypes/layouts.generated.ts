@@ -45,6 +45,24 @@ export const layoutTypes = [
         ]
       },
       {
+        "name": "sitechrome",
+        "title": "Sitechrome",
+        "type": "object",
+        "options": {
+          "collapsible": true,
+          "collapsed": false
+        },
+        "fields": [
+          {
+            "name": "noProps",
+            "title": "No props",
+            "type": "string",
+            "hidden": true
+          }
+        ],
+        "hidden": true
+      },
+      {
         "name": "topbar",
         "title": "Topbar",
         "type": "object",
@@ -1616,91 +1634,6 @@ export const layoutTypes = [
         ]
       }
     ]
-  },
-  {
-    "name": "layout_tesss_d6d8d6",
-    "title": "tesss",
-    "type": "document",
-    "fields": [
-      {
-        "name": "title",
-        "title": "Title",
-        "type": "string",
-        "readOnly": true
-      },
-      {
-        "name": "slug",
-        "title": "Layout id",
-        "type": "slug",
-        "readOnly": true,
-        "hidden": true
-      },
-      {
-        "name": "metaData",
-        "title": "Nexus metadata",
-        "type": "object",
-        "readOnly": true,
-        "options": {
-          "collapsible": true,
-          "collapsed": true
-        },
-        "fields": [
-          {
-            "name": "layoutId",
-            "title": "Layout id",
-            "type": "string",
-            "readOnly": true
-          },
-          {
-            "name": "layoutVersionId",
-            "title": "Layout version id",
-            "type": "string",
-            "readOnly": true
-          }
-        ]
-      },
-      {
-        "name": "aetherHero",
-        "title": "Aether Hero",
-        "type": "object",
-        "options": {
-          "collapsible": true,
-          "collapsed": false
-        },
-        "fields": [
-          {
-            "name": "videoSrc",
-            "title": "Background Video URL (.mp4)",
-            "type": "url"
-          },
-          {
-            "name": "eyebrow",
-            "title": "Eyebrow Text",
-            "type": "string"
-          },
-          {
-            "name": "headlinePart1",
-            "title": "Headline (solid)",
-            "type": "string"
-          },
-          {
-            "name": "headlinePart2",
-            "title": "Headline (outline)",
-            "type": "string"
-          },
-          {
-            "name": "subtitle",
-            "title": "Subtitle",
-            "type": "string"
-          },
-          {
-            "name": "btnLabel",
-            "title": "Button Label",
-            "type": "string"
-          }
-        ]
-      }
-    ]
   }
 ] as SchemaTypeDefinition[]
 
@@ -1767,6 +1700,24 @@ export const pageTypes = [
           "collapsed": false
         },
         "fields": [
+          {
+            "name": "sitechrome",
+            "title": "Sitechrome",
+            "type": "object",
+            "options": {
+              "collapsible": true,
+              "collapsed": false
+            },
+            "fields": [
+              {
+                "name": "noProps",
+                "title": "No props",
+                "type": "string",
+                "hidden": true
+              }
+            ],
+            "hidden": true
+          },
           {
             "name": "topbar",
             "title": "Topbar",
@@ -3057,58 +3008,6 @@ export const pageTypes = [
             ]
           }
         ]
-      },
-      {
-        "name": "tesss",
-        "title": "tesss",
-        "type": "object",
-        "options": {
-          "collapsible": true,
-          "collapsed": false
-        },
-        "fields": [
-          {
-            "name": "aetherHero",
-            "title": "Aether Hero",
-            "type": "object",
-            "options": {
-              "collapsible": true,
-              "collapsed": false
-            },
-            "fields": [
-              {
-                "name": "videoSrc",
-                "title": "Background Video URL (.mp4)",
-                "type": "url"
-              },
-              {
-                "name": "eyebrow",
-                "title": "Eyebrow Text",
-                "type": "string"
-              },
-              {
-                "name": "headlinePart1",
-                "title": "Headline (solid)",
-                "type": "string"
-              },
-              {
-                "name": "headlinePart2",
-                "title": "Headline (outline)",
-                "type": "string"
-              },
-              {
-                "name": "subtitle",
-                "title": "Subtitle",
-                "type": "string"
-              },
-              {
-                "name": "btnLabel",
-                "title": "Button Label",
-                "type": "string"
-              }
-            ]
-          }
-        ]
       }
     ]
   }
@@ -3116,16 +3015,16 @@ export const pageTypes = [
 
 /** Per page type: its layout and widgets, shown under the page in document lists. */
 export const pageSubtitles: Record<string, string> = {
-  "pages": "Home Layout · Sitechrome, Topbar, Header, Herobanner, Highlights, Client List, Shop By Category, Why Us, Certified Safety, Packaging Business, Custom Printing, How Order, Eco Products, Customer Reviews, News Insights, Faq Brief, Seo Section | tesss · Aether Hero"
+  "pages": "Home Layout · Sitechrome, Topbar, Header, Herobanner, Highlights, Client List, Shop By Category, Why Us, Certified Safety, Packaging Business, Custom Printing, How Order, Eco Products, Customer Reviews, News Insights, Faq Brief, Seo Section"
 }
 
 /** Content document id → its type: the desk opens documents without a type lookup. */
 export const docTypes: Record<string, string> = {
   "nexusLayout-042d5cc2-a4c1-4e53-9c6a-57b2ed477de8": "layout_home_layout_042d5c",
   "nexusLayout-9090c42c-9ace-4595-beef-3a7d2c887cd4": "layout_home_layout_9090c4",
-  "nexusLayout-d6d8d69f-14db-4903-9ad3-d0953432204c": "layout_tesss_d6d8d6",
-  "nexusPage-5203ed93-c16f-434a-b83f-1e8ca3b0d8ff": "pages",
-  "nexusPage-714ad43f-1c7a-437b-99c9-61ba21d5d279": "pages"
+  "nexusPage-20355383-f828-4779-86e4-b6dec8fe40a4": "pages",
+  "nexusPage-54b120a5-059c-44f4-8500-1af332dc1b4c": "pages",
+  "nexusPage-ef3d9fdc-0718-4f58-9f54-986cd28f6f2c": "pages"
 }
 
 /** Nexus page categories (not the default "Pages"): one desk list each, e.g. PLP. */
@@ -3134,6 +3033,5 @@ export const pageCategories: {typeName: string; title: string}[] = []
 /** Layout type → its Nexus layout id, stored with each layout a studio page uses. */
 export const layoutIds: Record<string, string> = {
   "layout_home_layout_042d5c": "042d5cc2-a4c1-4e53-9c6a-57b2ed477de8",
-  "layout_home_layout_9090c4": "9090c42c-9ace-4595-beef-3a7d2c887cd4",
-  "layout_tesss_d6d8d6": "d6d8d69f-14db-4903-9ad3-d0953432204c"
+  "layout_home_layout_9090c4": "9090c42c-9ace-4595-beef-3a7d2c887cd4"
 }
