@@ -3210,6 +3210,7 @@ export const pageSubtitles: Record<string, string> = {
 export const docTypes: Record<string, string> = {
   "nexusLayout-042d5cc2-a4c1-4e53-9c6a-57b2ed477de8": "layout_home_layout_042d5c",
   "nexusLayout-9090c42c-9ace-4595-beef-3a7d2c887cd4": "layout_home_layout_9090c4",
+  "nexusPage-f95d0caa-561e-4a8f-81c9-319c4d44086e": "pages",
   "nexusPage-20355383-f828-4779-86e4-b6dec8fe40a4": "pages",
   "nexusPage-54b120a5-059c-44f4-8500-1af332dc1b4c": "pages",
   "nexusPage-ef3d9fdc-0718-4f58-9f54-986cd28f6f2c": "pages",
