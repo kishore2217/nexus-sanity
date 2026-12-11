@@ -3,6 +3,1339 @@ import type {SchemaTypeDefinition} from 'sanity'
 
 export const layoutTypes = [
   {
+    "name": "layout_home_layout_042d5c",
+    "title": "Home Layout",
+    "type": "document",
+    "fields": [
+      {
+        "name": "title",
+        "title": "Title",
+        "type": "string",
+        "readOnly": true
+      },
+      {
+        "name": "slug",
+        "title": "Layout id",
+        "type": "slug",
+        "readOnly": true,
+        "hidden": true
+      },
+      {
+        "name": "metaData",
+        "title": "Nexus metadata",
+        "type": "object",
+        "readOnly": true,
+        "options": {
+          "collapsible": true,
+          "collapsed": true
+        },
+        "fields": [
+          {
+            "name": "layoutId",
+            "title": "Layout id",
+            "type": "string",
+            "readOnly": true
+          },
+          {
+            "name": "layoutVersionId",
+            "title": "Layout version id",
+            "type": "string",
+            "readOnly": true
+          }
+        ]
+      },
+      {
+        "name": "topbar",
+        "title": "Topbar",
+        "type": "object",
+        "options": {
+          "collapsible": true,
+          "collapsed": false
+        },
+        "fields": [
+          {
+            "name": "variant",
+            "title": "Colour variant",
+            "type": "string",
+            "options": {
+              "list": [
+                {
+                  "title": "Dark (white text, for dark hero pages)",
+                  "value": "dark"
+                },
+                {
+                  "title": "Light (black text, for light headers)",
+                  "value": "light"
+                }
+              ]
+            }
+          },
+          {
+            "name": "delivery",
+            "title": "Delivery message",
+            "type": "string",
+            "placeholder": "Free delivery across the UAE"
+          },
+          {
+            "name": "tollFree",
+            "title": "Toll-free",
+            "type": "object",
+            "fields": [
+              {
+                "name": "prefix",
+                "title": "Prefix",
+                "type": "string"
+              },
+              {
+                "name": "label",
+                "title": "Label",
+                "type": "string",
+                "placeholder": "Call Us"
+              },
+              {
+                "name": "href",
+                "title": "Link",
+                "type": "url",
+                "placeholder": "tel:8002673722"
+              }
+            ]
+          },
+          {
+            "name": "whatsapp",
+            "title": "WhatsApp",
+            "type": "object",
+            "fields": [
+              {
+                "name": "label",
+                "title": "Label",
+                "type": "string",
+                "placeholder": "WhatsApp"
+              },
+              {
+                "name": "href",
+                "title": "Link",
+                "type": "url",
+                "placeholder": "https://wa.me/971500000000"
+              }
+            ]
+          },
+          {
+            "name": "catalogue",
+            "title": "Catalogue download",
+            "type": "object",
+            "fields": [
+              {
+                "name": "label",
+                "title": "Label",
+                "type": "string",
+                "placeholder": "Download Catalogue (PDF)"
+              },
+              {
+                "name": "href",
+                "title": "File link",
+                "type": "url",
+                "placeholder": "/assets/corepac-catalogue.pdf"
+              }
+            ]
+          },
+          {
+            "name": "language",
+            "title": "Language switcher",
+            "type": "text",
+            "description": "JSON",
+            "rows": 6
+          }
+        ]
+      },
+      {
+        "name": "header",
+        "title": "Header",
+        "type": "object",
+        "options": {
+          "collapsible": true,
+          "collapsed": false
+        },
+        "fields": [
+          {
+            "name": "variant",
+            "title": "Colour variant",
+            "type": "string",
+            "options": {
+              "list": [
+                {
+                  "title": "Dark (white text, for dark hero pages)",
+                  "value": "dark"
+                },
+                {
+                  "title": "Light (black text, for light headers)",
+                  "value": "light"
+                }
+              ]
+            }
+          },
+          {
+            "name": "logo",
+            "title": "Logo",
+            "type": "object",
+            "fields": [
+              {
+                "name": "src",
+                "title": "Logo on dark background",
+                "type": "url"
+              },
+              {
+                "name": "sidebarSrc",
+                "title": "Full-colour logo",
+                "type": "url"
+              },
+              {
+                "name": "alt",
+                "title": "Alt text",
+                "type": "string"
+              },
+              {
+                "name": "href",
+                "title": "Link",
+                "type": "url"
+              }
+            ]
+          },
+          {
+            "name": "nav",
+            "title": "Navigation menu",
+            "type": "text",
+            "description": "JSON",
+            "rows": 6
+          },
+          {
+            "name": "search",
+            "title": "Search",
+            "type": "object",
+            "fields": [
+              {
+                "name": "label",
+                "title": "Label",
+                "type": "string"
+              },
+              {
+                "name": "closeLabel",
+                "title": "Close label",
+                "type": "string"
+              },
+              {
+                "name": "placeholder",
+                "title": "Placeholder",
+                "type": "string"
+              },
+              {
+                "name": "action",
+                "title": "Results page",
+                "type": "url"
+              },
+              {
+                "name": "submitLabel",
+                "title": "Submit label",
+                "type": "string"
+              },
+              {
+                "name": "minChars",
+                "title": "Letters before suggestions",
+                "type": "number"
+              },
+              {
+                "name": "noResults",
+                "title": "No results message",
+                "type": "string"
+              },
+              {
+                "name": "seeAll",
+                "title": "See all message",
+                "type": "string"
+              },
+              {
+                "name": "resultsLabel",
+                "title": "Suggestions label",
+                "type": "string"
+              }
+            ]
+          },
+          {
+            "name": "cart",
+            "title": "Enquiry cart",
+            "type": "object",
+            "fields": [
+              {
+                "name": "label",
+                "title": "Label",
+                "type": "string"
+              },
+              {
+                "name": "href",
+                "title": "Link",
+                "type": "url"
+              },
+              {
+                "name": "count",
+                "title": "Starting count",
+                "type": "number"
+              },
+              {
+                "name": "storageKey",
+                "title": "Storage key",
+                "type": "string"
+              }
+            ]
+          },
+          {
+            "name": "quote",
+            "title": "Quote button",
+            "type": "object",
+            "fields": [
+              {
+                "name": "label",
+                "title": "Label",
+                "type": "string"
+              },
+              {
+                "name": "href",
+                "title": "Link",
+                "type": "url"
+              }
+            ]
+          },
+          {
+            "name": "whatsapp",
+            "title": "WhatsApp button",
+            "type": "object",
+            "fields": [
+              {
+                "name": "label",
+                "title": "Label",
+                "type": "string"
+              },
+              {
+                "name": "href",
+                "title": "Link",
+                "type": "url"
+              }
+            ]
+          },
+          {
+            "name": "menuLabel",
+            "title": "Open menu label",
+            "type": "string"
+          },
+          {
+            "name": "closeLabel",
+            "title": "Close menu label",
+            "type": "string"
+          },
+          {
+            "name": "language",
+            "title": "Language switcher",
+            "type": "text",
+            "description": "JSON",
+            "rows": 6
+          },
+          {
+            "name": "searchIndex",
+            "title": "Search suggestions",
+            "type": "text",
+            "description": "JSON",
+            "rows": 6
+          }
+        ]
+      },
+      {
+        "name": "herobanner",
+        "title": "Herobanner",
+        "type": "object",
+        "options": {
+          "collapsible": true,
+          "collapsed": false
+        },
+        "fields": [
+          {
+            "name": "autoplayDelay",
+            "title": "Autoplay delay",
+            "type": "text",
+            "description": "JSON",
+            "rows": 6
+          },
+          {
+            "name": "slides",
+            "title": "Slides",
+            "type": "text",
+            "description": "JSON",
+            "rows": 6
+          }
+        ]
+      },
+      {
+        "name": "highlights",
+        "title": "Highlights",
+        "type": "object",
+        "options": {
+          "collapsible": true,
+          "collapsed": false
+        },
+        "fields": [
+          {
+            "name": "label",
+            "title": "Label",
+            "type": "string"
+          },
+          {
+            "name": "stats",
+            "title": "Stats",
+            "type": "text",
+            "description": "JSON",
+            "rows": 6
+          }
+        ]
+      },
+      {
+        "name": "clientList",
+        "title": "Client List",
+        "type": "object",
+        "options": {
+          "collapsible": true,
+          "collapsed": false
+        },
+        "fields": [
+          {
+            "name": "eyebrow",
+            "title": "Eyebrow",
+            "type": "string"
+          },
+          {
+            "name": "title",
+            "title": "Title",
+            "type": "string"
+          },
+          {
+            "name": "marqueeDuration",
+            "title": "Marquee duration",
+            "type": "text",
+            "description": "JSON",
+            "rows": 6
+          },
+          {
+            "name": "clients",
+            "title": "Clients",
+            "type": "array",
+            "of": [
+              {
+                "type": "object",
+                "name": "item",
+                "fields": [
+                  {
+                    "name": "name",
+                    "title": "Name",
+                    "type": "string"
+                  },
+                  {
+                    "name": "src",
+                    "title": "Src",
+                    "type": "url"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "shopByCategory",
+        "title": "Shop By Category",
+        "type": "object",
+        "options": {
+          "collapsible": true,
+          "collapsed": false
+        },
+        "fields": [
+          {
+            "name": "eyebrow",
+            "title": "Eyebrow",
+            "type": "string"
+          },
+          {
+            "name": "title",
+            "title": "Title",
+            "type": "string"
+          },
+          {
+            "name": "subtitle",
+            "title": "Subtitle",
+            "type": "text"
+          },
+          {
+            "name": "linkLabel",
+            "title": "Link label",
+            "type": "string"
+          },
+          {
+            "name": "categories",
+            "title": "Categories",
+            "type": "array",
+            "of": [
+              {
+                "type": "object",
+                "name": "item",
+                "fields": [
+                  {
+                    "name": "title",
+                    "title": "Title",
+                    "type": "string"
+                  },
+                  {
+                    "name": "description",
+                    "title": "Description",
+                    "type": "text"
+                  },
+                  {
+                    "name": "href",
+                    "title": "Href",
+                    "type": "url"
+                  },
+                  {
+                    "name": "image",
+                    "title": "Image",
+                    "type": "url"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "viewAll",
+            "title": "View all",
+            "type": "object",
+            "fields": [
+              {
+                "name": "label",
+                "title": "Label",
+                "type": "string"
+              },
+              {
+                "name": "href",
+                "title": "Href",
+                "type": "url"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "whyUs",
+        "title": "Why Us",
+        "type": "object",
+        "options": {
+          "collapsible": true,
+          "collapsed": false
+        },
+        "fields": [
+          {
+            "name": "eyebrow",
+            "title": "Eyebrow",
+            "type": "string"
+          },
+          {
+            "name": "title",
+            "title": "Title",
+            "type": "string"
+          },
+          {
+            "name": "subtitle",
+            "title": "Subtitle",
+            "type": "text"
+          },
+          {
+            "name": "features",
+            "title": "Features",
+            "type": "array",
+            "of": [
+              {
+                "type": "object",
+                "name": "item",
+                "fields": [
+                  {
+                    "name": "icon",
+                    "title": "Icon",
+                    "type": "string"
+                  },
+                  {
+                    "name": "title",
+                    "title": "Title",
+                    "type": "string"
+                  },
+                  {
+                    "name": "description",
+                    "title": "Description",
+                    "type": "text"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "gallery",
+            "title": "Gallery",
+            "type": "array",
+            "of": [
+              {
+                "type": "object",
+                "name": "item",
+                "fields": [
+                  {
+                    "name": "src",
+                    "title": "Src",
+                    "type": "url"
+                  },
+                  {
+                    "name": "alt",
+                    "title": "Alt",
+                    "type": "string"
+                  },
+                  {
+                    "name": "caption",
+                    "title": "Caption",
+                    "type": "string"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "cta",
+            "title": "Cta",
+            "type": "object",
+            "fields": [
+              {
+                "name": "label",
+                "title": "Label",
+                "type": "string"
+              },
+              {
+                "name": "href",
+                "title": "Href",
+                "type": "url"
+              }
+            ]
+          },
+          {
+            "name": "autoScrollSpeed",
+            "title": "Auto scroll speed",
+            "type": "text",
+            "description": "JSON",
+            "rows": 6
+          }
+        ]
+      },
+      {
+        "name": "certifiedSafety",
+        "title": "Certified Safety",
+        "type": "object",
+        "options": {
+          "collapsible": true,
+          "collapsed": false
+        },
+        "fields": [
+          {
+            "name": "eyebrow",
+            "title": "Eyebrow",
+            "type": "string"
+          },
+          {
+            "name": "title",
+            "title": "Title",
+            "type": "string"
+          },
+          {
+            "name": "subtitle",
+            "title": "Subtitle",
+            "type": "text"
+          },
+          {
+            "name": "validLabel",
+            "title": "Valid label",
+            "type": "string"
+          },
+          {
+            "name": "viewLabel",
+            "title": "View label",
+            "type": "string"
+          },
+          {
+            "name": "fileLabel",
+            "title": "File label",
+            "type": "string"
+          },
+          {
+            "name": "certificates",
+            "title": "Certificates",
+            "type": "array",
+            "of": [
+              {
+                "type": "object",
+                "name": "item",
+                "fields": [
+                  {
+                    "name": "code",
+                    "title": "Code",
+                    "type": "string"
+                  },
+                  {
+                    "name": "name",
+                    "title": "Name",
+                    "type": "string"
+                  },
+                  {
+                    "name": "issuer",
+                    "title": "Issuer",
+                    "type": "string"
+                  },
+                  {
+                    "name": "validUntil",
+                    "title": "Valid until",
+                    "type": "string"
+                  },
+                  {
+                    "name": "href",
+                    "title": "Href",
+                    "type": "url"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "cta",
+            "title": "Cta",
+            "type": "object",
+            "fields": [
+              {
+                "name": "label",
+                "title": "Label",
+                "type": "string"
+              },
+              {
+                "name": "href",
+                "title": "Href",
+                "type": "url"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "packagingBusiness",
+        "title": "Packaging Business",
+        "type": "object",
+        "options": {
+          "collapsible": true,
+          "collapsed": false
+        },
+        "fields": [
+          {
+            "name": "eyebrow",
+            "title": "Eyebrow",
+            "type": "string"
+          },
+          {
+            "name": "title",
+            "title": "Title",
+            "type": "string"
+          },
+          {
+            "name": "subtitle",
+            "title": "Subtitle",
+            "type": "text"
+          },
+          {
+            "name": "linkLabel",
+            "title": "Link label",
+            "type": "string"
+          },
+          {
+            "name": "businesses",
+            "title": "Businesses",
+            "type": "array",
+            "of": [
+              {
+                "type": "object",
+                "name": "item",
+                "fields": [
+                  {
+                    "name": "id",
+                    "title": "Id",
+                    "type": "string"
+                  },
+                  {
+                    "name": "title",
+                    "title": "Title",
+                    "type": "string"
+                  },
+                  {
+                    "name": "description",
+                    "title": "Description",
+                    "type": "text"
+                  },
+                  {
+                    "name": "image",
+                    "title": "Image",
+                    "type": "url"
+                  },
+                  {
+                    "name": "imageAlt",
+                    "title": "Image alt",
+                    "type": "string"
+                  },
+                  {
+                    "name": "href",
+                    "title": "Href",
+                    "type": "url"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "customPrinting",
+        "title": "Custom Printing",
+        "type": "object",
+        "options": {
+          "collapsible": true,
+          "collapsed": false
+        },
+        "fields": [
+          {
+            "name": "eyebrow",
+            "title": "Eyebrow",
+            "type": "string"
+          },
+          {
+            "name": "title",
+            "title": "Title",
+            "type": "string"
+          },
+          {
+            "name": "subtitle",
+            "title": "Subtitle",
+            "type": "text"
+          },
+          {
+            "name": "tags",
+            "title": "Tags",
+            "type": "text",
+            "description": "JSON",
+            "rows": 6
+          },
+          {
+            "name": "primaryCta",
+            "title": "Primary cta",
+            "type": "object",
+            "fields": [
+              {
+                "name": "label",
+                "title": "Label",
+                "type": "string"
+              },
+              {
+                "name": "href",
+                "title": "Href",
+                "type": "url"
+              }
+            ]
+          },
+          {
+            "name": "whatsappCta",
+            "title": "Whatsapp cta",
+            "type": "object",
+            "fields": [
+              {
+                "name": "label",
+                "title": "Label",
+                "type": "string"
+              },
+              {
+                "name": "href",
+                "title": "Href",
+                "type": "url"
+              }
+            ]
+          },
+          {
+            "name": "images",
+            "title": "Images",
+            "type": "array",
+            "of": [
+              {
+                "type": "object",
+                "name": "item",
+                "fields": [
+                  {
+                    "name": "src",
+                    "title": "Src",
+                    "type": "url"
+                  },
+                  {
+                    "name": "alt",
+                    "title": "Alt",
+                    "type": "string"
+                  },
+                  {
+                    "name": "label",
+                    "title": "Label",
+                    "type": "string"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "howOrder",
+        "title": "How Order",
+        "type": "object",
+        "options": {
+          "collapsible": true,
+          "collapsed": false
+        },
+        "fields": [
+          {
+            "name": "eyebrow",
+            "title": "Eyebrow",
+            "type": "string"
+          },
+          {
+            "name": "title",
+            "title": "Title",
+            "type": "string"
+          },
+          {
+            "name": "subtitle",
+            "title": "Subtitle",
+            "type": "text"
+          },
+          {
+            "name": "stepLabel",
+            "title": "Step label",
+            "type": "string"
+          },
+          {
+            "name": "steps",
+            "title": "Steps",
+            "type": "array",
+            "of": [
+              {
+                "type": "object",
+                "name": "item",
+                "fields": [
+                  {
+                    "name": "icon",
+                    "title": "Icon",
+                    "type": "string"
+                  },
+                  {
+                    "name": "title",
+                    "title": "Title",
+                    "type": "string"
+                  },
+                  {
+                    "name": "description",
+                    "title": "Description",
+                    "type": "text"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "cta",
+            "title": "Cta",
+            "type": "object",
+            "fields": [
+              {
+                "name": "label",
+                "title": "Label",
+                "type": "string"
+              },
+              {
+                "name": "href",
+                "title": "Href",
+                "type": "url"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "ecoProducts",
+        "title": "Eco Products",
+        "type": "object",
+        "options": {
+          "collapsible": true,
+          "collapsed": false
+        },
+        "fields": [
+          {
+            "name": "eyebrow",
+            "title": "Eyebrow",
+            "type": "string"
+          },
+          {
+            "name": "title",
+            "title": "Title",
+            "type": "string"
+          },
+          {
+            "name": "subtitle",
+            "title": "Subtitle",
+            "type": "text"
+          },
+          {
+            "name": "tags",
+            "title": "Tags",
+            "type": "text",
+            "description": "JSON",
+            "rows": 6
+          },
+          {
+            "name": "primaryCta",
+            "title": "Primary cta",
+            "type": "object",
+            "fields": [
+              {
+                "name": "label",
+                "title": "Label",
+                "type": "string"
+              },
+              {
+                "name": "href",
+                "title": "Href",
+                "type": "url"
+              }
+            ]
+          },
+          {
+            "name": "secondaryCta",
+            "title": "Secondary cta",
+            "type": "object",
+            "fields": [
+              {
+                "name": "label",
+                "title": "Label",
+                "type": "string"
+              },
+              {
+                "name": "href",
+                "title": "Href",
+                "type": "url"
+              }
+            ]
+          },
+          {
+            "name": "images",
+            "title": "Images",
+            "type": "array",
+            "of": [
+              {
+                "type": "object",
+                "name": "item",
+                "fields": [
+                  {
+                    "name": "src",
+                    "title": "Src",
+                    "type": "url"
+                  },
+                  {
+                    "name": "alt",
+                    "title": "Alt",
+                    "type": "string"
+                  },
+                  {
+                    "name": "label",
+                    "title": "Label",
+                    "type": "string"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "customerReviews",
+        "title": "Customer Reviews",
+        "type": "object",
+        "options": {
+          "collapsible": true,
+          "collapsed": false
+        },
+        "fields": [
+          {
+            "name": "eyebrow",
+            "title": "Eyebrow",
+            "type": "string"
+          },
+          {
+            "name": "title",
+            "title": "Title",
+            "type": "string"
+          },
+          {
+            "name": "rating",
+            "title": "Rating",
+            "type": "string"
+          },
+          {
+            "name": "reviewCount",
+            "title": "Review count",
+            "type": "string"
+          },
+          {
+            "name": "ratingSource",
+            "title": "Rating source",
+            "type": "string"
+          },
+          {
+            "name": "reviewsLabel",
+            "title": "Reviews label",
+            "type": "string"
+          },
+          {
+            "name": "starsLabel",
+            "title": "Stars label",
+            "type": "string"
+          },
+          {
+            "name": "reviews",
+            "title": "Reviews",
+            "type": "text",
+            "description": "JSON",
+            "rows": 6
+          },
+          {
+            "name": "cta",
+            "title": "Cta",
+            "type": "object",
+            "fields": [
+              {
+                "name": "label",
+                "title": "Label",
+                "type": "string"
+              },
+              {
+                "name": "href",
+                "title": "Href",
+                "type": "url"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "newsInsights",
+        "title": "News Insights",
+        "type": "object",
+        "options": {
+          "collapsible": true,
+          "collapsed": false
+        },
+        "fields": [
+          {
+            "name": "eyebrow",
+            "title": "Eyebrow",
+            "type": "string"
+          },
+          {
+            "name": "title",
+            "title": "Title",
+            "type": "string"
+          },
+          {
+            "name": "subtitle",
+            "title": "Subtitle",
+            "type": "text"
+          },
+          {
+            "name": "readMoreLabel",
+            "title": "Read more label",
+            "type": "string"
+          },
+          {
+            "name": "articles",
+            "title": "Articles",
+            "type": "array",
+            "of": [
+              {
+                "type": "object",
+                "name": "item",
+                "fields": [
+                  {
+                    "name": "category",
+                    "title": "Category",
+                    "type": "string"
+                  },
+                  {
+                    "name": "title",
+                    "title": "Title",
+                    "type": "string"
+                  },
+                  {
+                    "name": "excerpt",
+                    "title": "Excerpt",
+                    "type": "text"
+                  },
+                  {
+                    "name": "date",
+                    "title": "Date",
+                    "type": "string"
+                  },
+                  {
+                    "name": "image",
+                    "title": "Image",
+                    "type": "url"
+                  },
+                  {
+                    "name": "imageAlt",
+                    "title": "Image alt",
+                    "type": "string"
+                  },
+                  {
+                    "name": "href",
+                    "title": "Href",
+                    "type": "url"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "viewAll",
+            "title": "View all",
+            "type": "object",
+            "fields": [
+              {
+                "name": "label",
+                "title": "Label",
+                "type": "string"
+              },
+              {
+                "name": "href",
+                "title": "Href",
+                "type": "url"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "faqBrief",
+        "title": "Faq Brief",
+        "type": "object",
+        "options": {
+          "collapsible": true,
+          "collapsed": false
+        },
+        "fields": [
+          {
+            "name": "eyebrow",
+            "title": "Eyebrow",
+            "type": "string"
+          },
+          {
+            "name": "title",
+            "title": "Title",
+            "type": "string"
+          },
+          {
+            "name": "subtitle",
+            "title": "Subtitle",
+            "type": "string"
+          },
+          {
+            "name": "faqs",
+            "title": "Faqs",
+            "type": "array",
+            "of": [
+              {
+                "type": "object",
+                "name": "item",
+                "fields": [
+                  {
+                    "name": "question",
+                    "title": "Question",
+                    "type": "string"
+                  },
+                  {
+                    "name": "answer",
+                    "title": "Answer",
+                    "type": "text"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "viewAll",
+            "title": "View all",
+            "type": "object",
+            "fields": [
+              {
+                "name": "label",
+                "title": "Label",
+                "type": "string"
+              },
+              {
+                "name": "href",
+                "title": "Href",
+                "type": "url"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "seoSection",
+        "title": "Seo Section",
+        "type": "object",
+        "options": {
+          "collapsible": true,
+          "collapsed": false
+        },
+        "fields": [
+          {
+            "name": "title",
+            "title": "Title",
+            "type": "string"
+          },
+          {
+            "name": "paragraphs",
+            "title": "Paragraphs",
+            "type": "text",
+            "description": "JSON",
+            "rows": 6
+          },
+          {
+            "name": "readMoreLabel",
+            "title": "Read more label",
+            "type": "string"
+          },
+          {
+            "name": "readLessLabel",
+            "title": "Read less label",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "name": "layout_home_layout_9090c4",
     "title": "home layout",
     "type": "document",
@@ -426,6 +1759,1306 @@ export const pageTypes = [
         ]
       },
       {
+        "name": "homeLayout",
+        "title": "Home Layout",
+        "type": "object",
+        "options": {
+          "collapsible": true,
+          "collapsed": false
+        },
+        "fields": [
+          {
+            "name": "topbar",
+            "title": "Topbar",
+            "type": "object",
+            "options": {
+              "collapsible": true,
+              "collapsed": false
+            },
+            "fields": [
+              {
+                "name": "variant",
+                "title": "Colour variant",
+                "type": "string",
+                "options": {
+                  "list": [
+                    {
+                      "title": "Dark (white text, for dark hero pages)",
+                      "value": "dark"
+                    },
+                    {
+                      "title": "Light (black text, for light headers)",
+                      "value": "light"
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "delivery",
+                "title": "Delivery message",
+                "type": "string",
+                "placeholder": "Free delivery across the UAE"
+              },
+              {
+                "name": "tollFree",
+                "title": "Toll-free",
+                "type": "object",
+                "fields": [
+                  {
+                    "name": "prefix",
+                    "title": "Prefix",
+                    "type": "string"
+                  },
+                  {
+                    "name": "label",
+                    "title": "Label",
+                    "type": "string",
+                    "placeholder": "Call Us"
+                  },
+                  {
+                    "name": "href",
+                    "title": "Link",
+                    "type": "url",
+                    "placeholder": "tel:8002673722"
+                  }
+                ]
+              },
+              {
+                "name": "whatsapp",
+                "title": "WhatsApp",
+                "type": "object",
+                "fields": [
+                  {
+                    "name": "label",
+                    "title": "Label",
+                    "type": "string",
+                    "placeholder": "WhatsApp"
+                  },
+                  {
+                    "name": "href",
+                    "title": "Link",
+                    "type": "url",
+                    "placeholder": "https://wa.me/971500000000"
+                  }
+                ]
+              },
+              {
+                "name": "catalogue",
+                "title": "Catalogue download",
+                "type": "object",
+                "fields": [
+                  {
+                    "name": "label",
+                    "title": "Label",
+                    "type": "string",
+                    "placeholder": "Download Catalogue (PDF)"
+                  },
+                  {
+                    "name": "href",
+                    "title": "File link",
+                    "type": "url",
+                    "placeholder": "/assets/corepac-catalogue.pdf"
+                  }
+                ]
+              },
+              {
+                "name": "language",
+                "title": "Language switcher",
+                "type": "text",
+                "description": "JSON",
+                "rows": 6
+              }
+            ]
+          },
+          {
+            "name": "header",
+            "title": "Header",
+            "type": "object",
+            "options": {
+              "collapsible": true,
+              "collapsed": false
+            },
+            "fields": [
+              {
+                "name": "variant",
+                "title": "Colour variant",
+                "type": "string",
+                "options": {
+                  "list": [
+                    {
+                      "title": "Dark (white text, for dark hero pages)",
+                      "value": "dark"
+                    },
+                    {
+                      "title": "Light (black text, for light headers)",
+                      "value": "light"
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "logo",
+                "title": "Logo",
+                "type": "object",
+                "fields": [
+                  {
+                    "name": "src",
+                    "title": "Logo on dark background",
+                    "type": "url"
+                  },
+                  {
+                    "name": "sidebarSrc",
+                    "title": "Full-colour logo",
+                    "type": "url"
+                  },
+                  {
+                    "name": "alt",
+                    "title": "Alt text",
+                    "type": "string"
+                  },
+                  {
+                    "name": "href",
+                    "title": "Link",
+                    "type": "url"
+                  }
+                ]
+              },
+              {
+                "name": "nav",
+                "title": "Navigation menu",
+                "type": "text",
+                "description": "JSON",
+                "rows": 6
+              },
+              {
+                "name": "search",
+                "title": "Search",
+                "type": "object",
+                "fields": [
+                  {
+                    "name": "label",
+                    "title": "Label",
+                    "type": "string"
+                  },
+                  {
+                    "name": "closeLabel",
+                    "title": "Close label",
+                    "type": "string"
+                  },
+                  {
+                    "name": "placeholder",
+                    "title": "Placeholder",
+                    "type": "string"
+                  },
+                  {
+                    "name": "action",
+                    "title": "Results page",
+                    "type": "url"
+                  },
+                  {
+                    "name": "submitLabel",
+                    "title": "Submit label",
+                    "type": "string"
+                  },
+                  {
+                    "name": "minChars",
+                    "title": "Letters before suggestions",
+                    "type": "number"
+                  },
+                  {
+                    "name": "noResults",
+                    "title": "No results message",
+                    "type": "string"
+                  },
+                  {
+                    "name": "seeAll",
+                    "title": "See all message",
+                    "type": "string"
+                  },
+                  {
+                    "name": "resultsLabel",
+                    "title": "Suggestions label",
+                    "type": "string"
+                  }
+                ]
+              },
+              {
+                "name": "cart",
+                "title": "Enquiry cart",
+                "type": "object",
+                "fields": [
+                  {
+                    "name": "label",
+                    "title": "Label",
+                    "type": "string"
+                  },
+                  {
+                    "name": "href",
+                    "title": "Link",
+                    "type": "url"
+                  },
+                  {
+                    "name": "count",
+                    "title": "Starting count",
+                    "type": "number"
+                  },
+                  {
+                    "name": "storageKey",
+                    "title": "Storage key",
+                    "type": "string"
+                  }
+                ]
+              },
+              {
+                "name": "quote",
+                "title": "Quote button",
+                "type": "object",
+                "fields": [
+                  {
+                    "name": "label",
+                    "title": "Label",
+                    "type": "string"
+                  },
+                  {
+                    "name": "href",
+                    "title": "Link",
+                    "type": "url"
+                  }
+                ]
+              },
+              {
+                "name": "whatsapp",
+                "title": "WhatsApp button",
+                "type": "object",
+                "fields": [
+                  {
+                    "name": "label",
+                    "title": "Label",
+                    "type": "string"
+                  },
+                  {
+                    "name": "href",
+                    "title": "Link",
+                    "type": "url"
+                  }
+                ]
+              },
+              {
+                "name": "menuLabel",
+                "title": "Open menu label",
+                "type": "string"
+              },
+              {
+                "name": "closeLabel",
+                "title": "Close menu label",
+                "type": "string"
+              },
+              {
+                "name": "language",
+                "title": "Language switcher",
+                "type": "text",
+                "description": "JSON",
+                "rows": 6
+              },
+              {
+                "name": "searchIndex",
+                "title": "Search suggestions",
+                "type": "text",
+                "description": "JSON",
+                "rows": 6
+              }
+            ]
+          },
+          {
+            "name": "herobanner",
+            "title": "Herobanner",
+            "type": "object",
+            "options": {
+              "collapsible": true,
+              "collapsed": false
+            },
+            "fields": [
+              {
+                "name": "autoplayDelay",
+                "title": "Autoplay delay",
+                "type": "text",
+                "description": "JSON",
+                "rows": 6
+              },
+              {
+                "name": "slides",
+                "title": "Slides",
+                "type": "text",
+                "description": "JSON",
+                "rows": 6
+              }
+            ]
+          },
+          {
+            "name": "highlights",
+            "title": "Highlights",
+            "type": "object",
+            "options": {
+              "collapsible": true,
+              "collapsed": false
+            },
+            "fields": [
+              {
+                "name": "label",
+                "title": "Label",
+                "type": "string"
+              },
+              {
+                "name": "stats",
+                "title": "Stats",
+                "type": "text",
+                "description": "JSON",
+                "rows": 6
+              }
+            ]
+          },
+          {
+            "name": "clientList",
+            "title": "Client List",
+            "type": "object",
+            "options": {
+              "collapsible": true,
+              "collapsed": false
+            },
+            "fields": [
+              {
+                "name": "eyebrow",
+                "title": "Eyebrow",
+                "type": "string"
+              },
+              {
+                "name": "title",
+                "title": "Title",
+                "type": "string"
+              },
+              {
+                "name": "marqueeDuration",
+                "title": "Marquee duration",
+                "type": "text",
+                "description": "JSON",
+                "rows": 6
+              },
+              {
+                "name": "clients",
+                "title": "Clients",
+                "type": "array",
+                "of": [
+                  {
+                    "type": "object",
+                    "name": "item",
+                    "fields": [
+                      {
+                        "name": "name",
+                        "title": "Name",
+                        "type": "string"
+                      },
+                      {
+                        "name": "src",
+                        "title": "Src",
+                        "type": "url"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "shopByCategory",
+            "title": "Shop By Category",
+            "type": "object",
+            "options": {
+              "collapsible": true,
+              "collapsed": false
+            },
+            "fields": [
+              {
+                "name": "eyebrow",
+                "title": "Eyebrow",
+                "type": "string"
+              },
+              {
+                "name": "title",
+                "title": "Title",
+                "type": "string"
+              },
+              {
+                "name": "subtitle",
+                "title": "Subtitle",
+                "type": "text"
+              },
+              {
+                "name": "linkLabel",
+                "title": "Link label",
+                "type": "string"
+              },
+              {
+                "name": "categories",
+                "title": "Categories",
+                "type": "array",
+                "of": [
+                  {
+                    "type": "object",
+                    "name": "item",
+                    "fields": [
+                      {
+                        "name": "title",
+                        "title": "Title",
+                        "type": "string"
+                      },
+                      {
+                        "name": "description",
+                        "title": "Description",
+                        "type": "text"
+                      },
+                      {
+                        "name": "href",
+                        "title": "Href",
+                        "type": "url"
+                      },
+                      {
+                        "name": "image",
+                        "title": "Image",
+                        "type": "url"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "viewAll",
+                "title": "View all",
+                "type": "object",
+                "fields": [
+                  {
+                    "name": "label",
+                    "title": "Label",
+                    "type": "string"
+                  },
+                  {
+                    "name": "href",
+                    "title": "Href",
+                    "type": "url"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "whyUs",
+            "title": "Why Us",
+            "type": "object",
+            "options": {
+              "collapsible": true,
+              "collapsed": false
+            },
+            "fields": [
+              {
+                "name": "eyebrow",
+                "title": "Eyebrow",
+                "type": "string"
+              },
+              {
+                "name": "title",
+                "title": "Title",
+                "type": "string"
+              },
+              {
+                "name": "subtitle",
+                "title": "Subtitle",
+                "type": "text"
+              },
+              {
+                "name": "features",
+                "title": "Features",
+                "type": "array",
+                "of": [
+                  {
+                    "type": "object",
+                    "name": "item",
+                    "fields": [
+                      {
+                        "name": "icon",
+                        "title": "Icon",
+                        "type": "string"
+                      },
+                      {
+                        "name": "title",
+                        "title": "Title",
+                        "type": "string"
+                      },
+                      {
+                        "name": "description",
+                        "title": "Description",
+                        "type": "text"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "gallery",
+                "title": "Gallery",
+                "type": "array",
+                "of": [
+                  {
+                    "type": "object",
+                    "name": "item",
+                    "fields": [
+                      {
+                        "name": "src",
+                        "title": "Src",
+                        "type": "url"
+                      },
+                      {
+                        "name": "alt",
+                        "title": "Alt",
+                        "type": "string"
+                      },
+                      {
+                        "name": "caption",
+                        "title": "Caption",
+                        "type": "string"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "cta",
+                "title": "Cta",
+                "type": "object",
+                "fields": [
+                  {
+                    "name": "label",
+                    "title": "Label",
+                    "type": "string"
+                  },
+                  {
+                    "name": "href",
+                    "title": "Href",
+                    "type": "url"
+                  }
+                ]
+              },
+              {
+                "name": "autoScrollSpeed",
+                "title": "Auto scroll speed",
+                "type": "text",
+                "description": "JSON",
+                "rows": 6
+              }
+            ]
+          },
+          {
+            "name": "certifiedSafety",
+            "title": "Certified Safety",
+            "type": "object",
+            "options": {
+              "collapsible": true,
+              "collapsed": false
+            },
+            "fields": [
+              {
+                "name": "eyebrow",
+                "title": "Eyebrow",
+                "type": "string"
+              },
+              {
+                "name": "title",
+                "title": "Title",
+                "type": "string"
+              },
+              {
+                "name": "subtitle",
+                "title": "Subtitle",
+                "type": "text"
+              },
+              {
+                "name": "validLabel",
+                "title": "Valid label",
+                "type": "string"
+              },
+              {
+                "name": "viewLabel",
+                "title": "View label",
+                "type": "string"
+              },
+              {
+                "name": "fileLabel",
+                "title": "File label",
+                "type": "string"
+              },
+              {
+                "name": "certificates",
+                "title": "Certificates",
+                "type": "array",
+                "of": [
+                  {
+                    "type": "object",
+                    "name": "item",
+                    "fields": [
+                      {
+                        "name": "code",
+                        "title": "Code",
+                        "type": "string"
+                      },
+                      {
+                        "name": "name",
+                        "title": "Name",
+                        "type": "string"
+                      },
+                      {
+                        "name": "issuer",
+                        "title": "Issuer",
+                        "type": "string"
+                      },
+                      {
+                        "name": "validUntil",
+                        "title": "Valid until",
+                        "type": "string"
+                      },
+                      {
+                        "name": "href",
+                        "title": "Href",
+                        "type": "url"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "cta",
+                "title": "Cta",
+                "type": "object",
+                "fields": [
+                  {
+                    "name": "label",
+                    "title": "Label",
+                    "type": "string"
+                  },
+                  {
+                    "name": "href",
+                    "title": "Href",
+                    "type": "url"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "packagingBusiness",
+            "title": "Packaging Business",
+            "type": "object",
+            "options": {
+              "collapsible": true,
+              "collapsed": false
+            },
+            "fields": [
+              {
+                "name": "eyebrow",
+                "title": "Eyebrow",
+                "type": "string"
+              },
+              {
+                "name": "title",
+                "title": "Title",
+                "type": "string"
+              },
+              {
+                "name": "subtitle",
+                "title": "Subtitle",
+                "type": "text"
+              },
+              {
+                "name": "linkLabel",
+                "title": "Link label",
+                "type": "string"
+              },
+              {
+                "name": "businesses",
+                "title": "Businesses",
+                "type": "array",
+                "of": [
+                  {
+                    "type": "object",
+                    "name": "item",
+                    "fields": [
+                      {
+                        "name": "id",
+                        "title": "Id",
+                        "type": "string"
+                      },
+                      {
+                        "name": "title",
+                        "title": "Title",
+                        "type": "string"
+                      },
+                      {
+                        "name": "description",
+                        "title": "Description",
+                        "type": "text"
+                      },
+                      {
+                        "name": "image",
+                        "title": "Image",
+                        "type": "url"
+                      },
+                      {
+                        "name": "imageAlt",
+                        "title": "Image alt",
+                        "type": "string"
+                      },
+                      {
+                        "name": "href",
+                        "title": "Href",
+                        "type": "url"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "customPrinting",
+            "title": "Custom Printing",
+            "type": "object",
+            "options": {
+              "collapsible": true,
+              "collapsed": false
+            },
+            "fields": [
+              {
+                "name": "eyebrow",
+                "title": "Eyebrow",
+                "type": "string"
+              },
+              {
+                "name": "title",
+                "title": "Title",
+                "type": "string"
+              },
+              {
+                "name": "subtitle",
+                "title": "Subtitle",
+                "type": "text"
+              },
+              {
+                "name": "tags",
+                "title": "Tags",
+                "type": "text",
+                "description": "JSON",
+                "rows": 6
+              },
+              {
+                "name": "primaryCta",
+                "title": "Primary cta",
+                "type": "object",
+                "fields": [
+                  {
+                    "name": "label",
+                    "title": "Label",
+                    "type": "string"
+                  },
+                  {
+                    "name": "href",
+                    "title": "Href",
+                    "type": "url"
+                  }
+                ]
+              },
+              {
+                "name": "whatsappCta",
+                "title": "Whatsapp cta",
+                "type": "object",
+                "fields": [
+                  {
+                    "name": "label",
+                    "title": "Label",
+                    "type": "string"
+                  },
+                  {
+                    "name": "href",
+                    "title": "Href",
+                    "type": "url"
+                  }
+                ]
+              },
+              {
+                "name": "images",
+                "title": "Images",
+                "type": "array",
+                "of": [
+                  {
+                    "type": "object",
+                    "name": "item",
+                    "fields": [
+                      {
+                        "name": "src",
+                        "title": "Src",
+                        "type": "url"
+                      },
+                      {
+                        "name": "alt",
+                        "title": "Alt",
+                        "type": "string"
+                      },
+                      {
+                        "name": "label",
+                        "title": "Label",
+                        "type": "string"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "howOrder",
+            "title": "How Order",
+            "type": "object",
+            "options": {
+              "collapsible": true,
+              "collapsed": false
+            },
+            "fields": [
+              {
+                "name": "eyebrow",
+                "title": "Eyebrow",
+                "type": "string"
+              },
+              {
+                "name": "title",
+                "title": "Title",
+                "type": "string"
+              },
+              {
+                "name": "subtitle",
+                "title": "Subtitle",
+                "type": "text"
+              },
+              {
+                "name": "stepLabel",
+                "title": "Step label",
+                "type": "string"
+              },
+              {
+                "name": "steps",
+                "title": "Steps",
+                "type": "array",
+                "of": [
+                  {
+                    "type": "object",
+                    "name": "item",
+                    "fields": [
+                      {
+                        "name": "icon",
+                        "title": "Icon",
+                        "type": "string"
+                      },
+                      {
+                        "name": "title",
+                        "title": "Title",
+                        "type": "string"
+                      },
+                      {
+                        "name": "description",
+                        "title": "Description",
+                        "type": "text"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "cta",
+                "title": "Cta",
+                "type": "object",
+                "fields": [
+                  {
+                    "name": "label",
+                    "title": "Label",
+                    "type": "string"
+                  },
+                  {
+                    "name": "href",
+                    "title": "Href",
+                    "type": "url"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "ecoProducts",
+            "title": "Eco Products",
+            "type": "object",
+            "options": {
+              "collapsible": true,
+              "collapsed": false
+            },
+            "fields": [
+              {
+                "name": "eyebrow",
+                "title": "Eyebrow",
+                "type": "string"
+              },
+              {
+                "name": "title",
+                "title": "Title",
+                "type": "string"
+              },
+              {
+                "name": "subtitle",
+                "title": "Subtitle",
+                "type": "text"
+              },
+              {
+                "name": "tags",
+                "title": "Tags",
+                "type": "text",
+                "description": "JSON",
+                "rows": 6
+              },
+              {
+                "name": "primaryCta",
+                "title": "Primary cta",
+                "type": "object",
+                "fields": [
+                  {
+                    "name": "label",
+                    "title": "Label",
+                    "type": "string"
+                  },
+                  {
+                    "name": "href",
+                    "title": "Href",
+                    "type": "url"
+                  }
+                ]
+              },
+              {
+                "name": "secondaryCta",
+                "title": "Secondary cta",
+                "type": "object",
+                "fields": [
+                  {
+                    "name": "label",
+                    "title": "Label",
+                    "type": "string"
+                  },
+                  {
+                    "name": "href",
+                    "title": "Href",
+                    "type": "url"
+                  }
+                ]
+              },
+              {
+                "name": "images",
+                "title": "Images",
+                "type": "array",
+                "of": [
+                  {
+                    "type": "object",
+                    "name": "item",
+                    "fields": [
+                      {
+                        "name": "src",
+                        "title": "Src",
+                        "type": "url"
+                      },
+                      {
+                        "name": "alt",
+                        "title": "Alt",
+                        "type": "string"
+                      },
+                      {
+                        "name": "label",
+                        "title": "Label",
+                        "type": "string"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "customerReviews",
+            "title": "Customer Reviews",
+            "type": "object",
+            "options": {
+              "collapsible": true,
+              "collapsed": false
+            },
+            "fields": [
+              {
+                "name": "eyebrow",
+                "title": "Eyebrow",
+                "type": "string"
+              },
+              {
+                "name": "title",
+                "title": "Title",
+                "type": "string"
+              },
+              {
+                "name": "rating",
+                "title": "Rating",
+                "type": "string"
+              },
+              {
+                "name": "reviewCount",
+                "title": "Review count",
+                "type": "string"
+              },
+              {
+                "name": "ratingSource",
+                "title": "Rating source",
+                "type": "string"
+              },
+              {
+                "name": "reviewsLabel",
+                "title": "Reviews label",
+                "type": "string"
+              },
+              {
+                "name": "starsLabel",
+                "title": "Stars label",
+                "type": "string"
+              },
+              {
+                "name": "reviews",
+                "title": "Reviews",
+                "type": "text",
+                "description": "JSON",
+                "rows": 6
+              },
+              {
+                "name": "cta",
+                "title": "Cta",
+                "type": "object",
+                "fields": [
+                  {
+                    "name": "label",
+                    "title": "Label",
+                    "type": "string"
+                  },
+                  {
+                    "name": "href",
+                    "title": "Href",
+                    "type": "url"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "newsInsights",
+            "title": "News Insights",
+            "type": "object",
+            "options": {
+              "collapsible": true,
+              "collapsed": false
+            },
+            "fields": [
+              {
+                "name": "eyebrow",
+                "title": "Eyebrow",
+                "type": "string"
+              },
+              {
+                "name": "title",
+                "title": "Title",
+                "type": "string"
+              },
+              {
+                "name": "subtitle",
+                "title": "Subtitle",
+                "type": "text"
+              },
+              {
+                "name": "readMoreLabel",
+                "title": "Read more label",
+                "type": "string"
+              },
+              {
+                "name": "articles",
+                "title": "Articles",
+                "type": "array",
+                "of": [
+                  {
+                    "type": "object",
+                    "name": "item",
+                    "fields": [
+                      {
+                        "name": "category",
+                        "title": "Category",
+                        "type": "string"
+                      },
+                      {
+                        "name": "title",
+                        "title": "Title",
+                        "type": "string"
+                      },
+                      {
+                        "name": "excerpt",
+                        "title": "Excerpt",
+                        "type": "text"
+                      },
+                      {
+                        "name": "date",
+                        "title": "Date",
+                        "type": "string"
+                      },
+                      {
+                        "name": "image",
+                        "title": "Image",
+                        "type": "url"
+                      },
+                      {
+                        "name": "imageAlt",
+                        "title": "Image alt",
+                        "type": "string"
+                      },
+                      {
+                        "name": "href",
+                        "title": "Href",
+                        "type": "url"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "viewAll",
+                "title": "View all",
+                "type": "object",
+                "fields": [
+                  {
+                    "name": "label",
+                    "title": "Label",
+                    "type": "string"
+                  },
+                  {
+                    "name": "href",
+                    "title": "Href",
+                    "type": "url"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "faqBrief",
+            "title": "Faq Brief",
+            "type": "object",
+            "options": {
+              "collapsible": true,
+              "collapsed": false
+            },
+            "fields": [
+              {
+                "name": "eyebrow",
+                "title": "Eyebrow",
+                "type": "string"
+              },
+              {
+                "name": "title",
+                "title": "Title",
+                "type": "string"
+              },
+              {
+                "name": "subtitle",
+                "title": "Subtitle",
+                "type": "string"
+              },
+              {
+                "name": "faqs",
+                "title": "Faqs",
+                "type": "array",
+                "of": [
+                  {
+                    "type": "object",
+                    "name": "item",
+                    "fields": [
+                      {
+                        "name": "question",
+                        "title": "Question",
+                        "type": "string"
+                      },
+                      {
+                        "name": "answer",
+                        "title": "Answer",
+                        "type": "text"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "viewAll",
+                "title": "View all",
+                "type": "object",
+                "fields": [
+                  {
+                    "name": "label",
+                    "title": "Label",
+                    "type": "string"
+                  },
+                  {
+                    "name": "href",
+                    "title": "Href",
+                    "type": "url"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "seoSection",
+            "title": "Seo Section",
+            "type": "object",
+            "options": {
+              "collapsible": true,
+              "collapsed": false
+            },
+            "fields": [
+              {
+                "name": "title",
+                "title": "Title",
+                "type": "string"
+              },
+              {
+                "name": "paragraphs",
+                "title": "Paragraphs",
+                "type": "text",
+                "description": "JSON",
+                "rows": 6
+              },
+              {
+                "name": "readMoreLabel",
+                "title": "Read more label",
+                "type": "string"
+              },
+              {
+                "name": "readLessLabel",
+                "title": "Read less label",
+                "type": "string"
+              }
+            ]
+          }
+        ]
+      },
+      {
         "name": "tesss",
         "title": "tesss",
         "type": "object",
@@ -483,13 +3116,15 @@ export const pageTypes = [
 
 /** Per page type: its layout and widgets, shown under the page in document lists. */
 export const pageSubtitles: Record<string, string> = {
-  "pages": "tesss · Aether Hero"
+  "pages": "Home Layout · Sitechrome, Topbar, Header, Herobanner, Highlights, Client List, Shop By Category, Why Us, Certified Safety, Packaging Business, Custom Printing, How Order, Eco Products, Customer Reviews, News Insights, Faq Brief, Seo Section | tesss · Aether Hero"
 }
 
 /** Content document id → its type: the desk opens documents without a type lookup. */
 export const docTypes: Record<string, string> = {
+  "nexusLayout-042d5cc2-a4c1-4e53-9c6a-57b2ed477de8": "layout_home_layout_042d5c",
   "nexusLayout-9090c42c-9ace-4595-beef-3a7d2c887cd4": "layout_home_layout_9090c4",
   "nexusLayout-d6d8d69f-14db-4903-9ad3-d0953432204c": "layout_tesss_d6d8d6",
+  "nexusPage-5203ed93-c16f-434a-b83f-1e8ca3b0d8ff": "pages",
   "nexusPage-714ad43f-1c7a-437b-99c9-61ba21d5d279": "pages"
 }
 
@@ -498,6 +3133,7 @@ export const pageCategories: {typeName: string; title: string}[] = []
 
 /** Layout type → its Nexus layout id, stored with each layout a studio page uses. */
 export const layoutIds: Record<string, string> = {
+  "layout_home_layout_042d5c": "042d5cc2-a4c1-4e53-9c6a-57b2ed477de8",
   "layout_home_layout_9090c4": "9090c42c-9ace-4595-beef-3a7d2c887cd4",
   "layout_tesss_d6d8d6": "d6d8d69f-14db-4903-9ad3-d0953432204c"
 }
